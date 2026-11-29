@@ -13,10 +13,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-COMMON_PATH := device/samsung/a21s-common
+COMMON_PATH := device/samsung/a12s-common
 
 ## Inherit proprietary vendor configuartion
-include vendor/samsung/a21s-common/BoardConfigVendor.mk
+include vendor/samsung/a12s-common/BoardConfigVendor.mk
 
 ## Architecture
 TARGET_ARCH := arm64
@@ -34,7 +34,7 @@ TARGET_2ND_CPU_VARIANT := generic
 ## Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
 $(call soong_config_set,exynos_audio,PREDEFINED_LOW_CAPTURE_DURATION,20)
-$(call soong_config_set,exynos_audio,PROXY_LIBRARY,//device/samsung/a21s-common:libaudioproxy)
+$(call soong_config_set,exynos_audio,PROXY_LIBRARY,//device/samsung/a12s-common:libaudioproxy)
 
 ## Boot Image
 BOARD_BOOTIMG_HEADER_VERSION := 2
@@ -100,7 +100,7 @@ TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_SOURCE := kernel/samsung/exynos850
 
 # Init
-$(call soong_config_set,libinit,vendor_init_lib,//device/samsung/a21s-common:libinit_exynos3830)
+$(call soong_config_set,libinit,vendor_init_lib,//device/samsung/a12s-common:libinit_exynos3830)
 
 # A/B
 AB_OTA_UPDATER := false
