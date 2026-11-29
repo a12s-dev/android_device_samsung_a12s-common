@@ -139,6 +139,8 @@ BOARD_VENDOR := samsung
 TARGET_BOARD_PLATFORM := universal3830
 TARGET_BOOTLOADER_BOARD_NAME := exynos850
 TARGET_SOC := exynos850
+BOARD_USE_HEVCENC_SUPPORT := true
+
 include hardware/samsung_slsi-linaro/config/BoardConfig850.mk
 
 ## DTB
