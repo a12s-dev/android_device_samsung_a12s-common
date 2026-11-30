@@ -134,7 +134,7 @@
 
          @see https://www.w3.org/TR/SVG/paths.html#PathData
          -->
-    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 0,0 H 55 V 38.85714285714286 H 0 V 0 Z @dp @left</string>
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 0,0 H -34.13333333333333 V 22.93333333333333 H 34.13333333333333 V 0 H 0 Z @dp</string>
      
     <!-- User activity timeout: Minimum screen off timeout in milliseconds.
 
