@@ -42,6 +42,12 @@
     <!-- Enable ACS (auto channel selection) for Wifi hotspot (SAP) -->
     <bool name="config_wifi_softap_acs_supported">false</bool>
 
+    <!-- WLAN driver supports NL80211_CMD_REG_CHANGE events -->
+    <bool name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
+
+    <!-- Wifi driver supports WPA3-SAE for softap -->
+    <bool name="config_wifi_softap_sae_supported">true</bool>
+
     <!-- Wifi Hal supports force client disconnect for softap -->
     <bool name="config_wifiSofapClientForceDisconnectSupported">false</bool>
 

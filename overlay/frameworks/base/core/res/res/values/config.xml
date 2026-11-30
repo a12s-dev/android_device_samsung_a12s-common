@@ -189,31 +189,22 @@
          in hardware. -->
     <bool name="config_setColorTransformAccelerated">true</bool>
 
-    <!-- Screen brightness used to dim the screen when the user activity
-         timeout expires.  May be less than the minimum allowed brightness setting
-         that can be set by the user. -->
-    <integer name="config_screenBrightnessDim">13</integer>
-    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.050980393</item>
-    
-    <!-- Default screen brightness setting set.
-         -2 is invalid so setting will resort to int value specified above.
-         Must be in the range specified by minimum and maximum. -->
-    <integer name="config_screenBrightnessSettingDefault">128</integer>
-    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.5019608</item>
-    
-    <!-- Maximum screen brightness allowed by the power manager.
-         -2 is invalid so setting will resort to int value specified above.
-         Set this to 1.0 for maximum brightness range.
-         The user is forbidden from setting the brightness above this level. -->
-    <integer name="config_screenBrightnessSettingMaximum">306</integer>
+    <!-- Minimum screen brightness setting allowed by power manager. -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.0</item>
+
+    <!-- Maximum screen brightness allowed by the power manager. -->
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
-    
-    <!-- Minimum screen brightness setting allowed by power manager.
-         -2 is invalid so setting will resort to int value specified above.
-         Set this to 0.0 to allow screen to go to minimal brightness.
-         The user is forbidden from setting the brightness below this level. -->
-    <integer name="config_screenBrightnessSettingMinimum">1</integer>
-    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.003921569</item>
+
+    <!-- Default screen brightness setting set. -->
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.48235294</item>
+
+    <!-- Screen brightness used to dim the screen while dozing. -->
+    <integer name="config_screenBrightnessDoze">25</integer>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.08627451</item>
+
+    <!-- Screen brightness used to dim the screen when user activity timeout expires. -->
+    <integer name="config_screenBrightnessDim">41</integer>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.16078432</item>
     
     <!-- Whether a software navigation bar should be shown. NOTE: in the future this may be
          autodetected from the Configuration. -->
