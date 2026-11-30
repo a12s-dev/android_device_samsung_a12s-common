@@ -23,7 +23,7 @@ namespace_imports = [
     'hardware/samsung',
     'hardware/samsung_slsi-linaro/exynos',
     'hardware/samsung_slsi-linaro/graphics',
-    'hardware/samsung_slsi-linaro/exynos/gralloc/gralloc3',
+    'hardware/samsung_slsi-linaro/exynos/gralloc/gralloc4',
 ]
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
@@ -53,14 +53,6 @@ blob_fixups: blob_fixups_user_type = {
     ) : blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-tm.so')
         .add_needed('libshim_crypto.so'),
-    (
-        'vendor/lib/sensors.grip.so',
-        'vendor/lib64/sensors.grip.so',
-        'vendor/lib/sensors.sensorhub.so',
-        'vendor/lib64/sensors.sensorhub.so',
-    ) : blob_fixup()
-        .add_needed('libutils-v32.so')
-        .binary_regex_replace(b'_ZN7android6Thread3runEPKcim', b'_ZN7utils326Thread3runEPKcim'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
