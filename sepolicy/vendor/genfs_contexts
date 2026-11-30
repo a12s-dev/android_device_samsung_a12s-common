@@ -76,6 +76,7 @@ genfscon sysfs /kernel/ems/emstune/req_mode                                     
 
 # GPU
 genfscon sysfs /kernel/gpu/gpu_max_clock                                                                                u:object_r:sysfs_gpu_writable:s0
+genfscon sysfs /kernel/gpu/gpu_min_clock                                                                                u:object_r:sysfs_gpu_writable:s0
 
 # Kernel
 genfscon sysfs /kernel/mm/vmscan/am_app_launch                                                                             u:object_r:sysfs_app_launch_writable:s0
@@ -86,6 +87,7 @@ genfscon sysfs /devices/platform/11500000.mali/power_policy                     
 
 # MIF
 genfscon sysfs /devices/platform/17000010.devfreq_mif/devfreq/17000010.devfreq_mif/scaling_devfreq_min                     u:object_r:sysfs_mif_writable:s0
+genfscon sysfs /devices/platform/17000020.devfreq_int/devfreq/17000020.devfreq_int/scaling_devfreq_min                     u:object_r:sysfs_int_writable:s0
 
 # Power
 genfscon sysfs /power/cstate_control                                                                                       u:object_r:sysfs_power_writable:s0
