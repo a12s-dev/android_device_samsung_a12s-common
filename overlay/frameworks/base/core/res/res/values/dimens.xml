@@ -24,4 +24,7 @@
          Do not read this dimen directly. Use {@link SystemBarUtils#getStatusBarHeight} instead.
     -->
     <dimen name="status_bar_height_portrait">28dp</dimen>
+    <!-- Symmetric rounded corner radius and status bar content padding (matches right-side privacy dot padding) -->
+    <dimen name="rounded_corner_radius">20dp</dimen>
+    <dimen name="rounded_corner_content_padding">20dp</dimen>
 </resources>
