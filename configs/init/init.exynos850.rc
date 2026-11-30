@@ -378,9 +378,11 @@ on boot
     chmod 0664 /dev/cpuset/cpus
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-6
-    write /dev/cpuset/background/cpus 0-1
+    write /dev/cpuset/background/cpus 0-2
     write /dev/cpuset/system-background/cpus 0-3
     write /dev/cpuset/restricted/cpus 0-3
+
+    write /sys/module/zram/parameters/zram_balance_ratio 40
 
     setprop vendor.powerhal.init 1
 
