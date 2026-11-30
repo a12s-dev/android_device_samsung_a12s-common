@@ -75,3 +75,6 @@ ro.soc.model=Exynos 850
 ## Wi-Fi
 wifi.direct.interface=p2p0
 ro.boot.wificountrycode=00
+
+# FRP
+ro.frp.pst=/dev/block/platform/12100000.dwmmc0/by-name/persistent
