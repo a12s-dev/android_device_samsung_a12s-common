@@ -68,7 +68,9 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001,
-            "Monitor": true
+            "Monitor": true,
+            "PollingDelay": 10000,
+            "PassiveDelay": 30000
         },
         {
             "Name": "battery",
@@ -86,18 +88,5 @@
             "Multiplier": 0.001
         }
     ],
-    "CoolingDevices": [
-        {
-            "Name": "thermal-cpufreq-0",
-            "Type": "CPU"
-        },
-        {
-            "Name": "thermal-cpufreq-1",
-            "Type": "CPU"
-        },
-        {
-            "Name": "thermal-gpufreq-0",
-            "Type": "GPU"
-        }
-    ]
+    "CoolingDevices": []
 }
