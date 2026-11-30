@@ -190,6 +190,9 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 ## USB
 $(call soong_config_set,samsungUsbGadgetVars,gadget_name,13600000.dwc3)
 
+## Vibrator (COINDC ERM motor amplitude scaling via duration)
+$(call soong_config_set_bool,samsungVibratorVars,duration_amplitude,true)
+
 ## Verified Boot
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 0
