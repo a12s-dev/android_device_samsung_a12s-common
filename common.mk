@@ -145,7 +145,6 @@ $(call soong_config_set,samsungVars,target_keymaster4_library,//vendor/samsung/a
 
 # Lineage Health
 PRODUCT_PACKAGES += \
-    vendor.lineage.health-service.default
 
 # Linker
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \

@@ -116,15 +116,15 @@ $(call soong_config_set,libinit,vendor_init_lib,//device/samsung/a12s-common:lib
 AB_OTA_UPDATER := false
 
 ## Lineage Health
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/batt_slate_mode)
-$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
-$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_deadline,false)
-$(call soong_config_set,lineage_health,fast_charge_node,/sys/class/sec/switch/afc_disable)
-$(call soong_config_set,lineage_health,fast_charge_value_none,1)
-$(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)
+# evolution: lineage_health removed
+# evolution: lineage_health removed
+# evolution: lineage_health removed
+# evolution: lineage_health removed
+# evolution: lineage_health removed
+# evolution: lineage_health removed
+# evolution: lineage_health removed
+# evolution: lineage_health removed
+# evolution: lineage_health removed
 
 ## Manifest
 # HIDL
@@ -182,7 +182,8 @@ VENDOR_SECURITY_PATCH := 2024-10-01
 
 ## SELinux
 BOARD_SEPOLICY_TEE_FLAVOR := teegris
-include device/lineage/sepolicy/exynos/sepolicy.mk
+# evolution: lineage sepolicy not present
+-include device/lineage/sepolicy/exynos/sepolicy.mk
 include device/samsung_slsi/sepolicy/sepolicy.mk
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
