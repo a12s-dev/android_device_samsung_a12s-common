@@ -207,32 +207,22 @@
          in hardware. -->
     <bool name="config_setColorTransformAccelerated">true</bool>
 
-    <!-- Disable software screen-light fade animation (matches stock A127F) -->
-    <bool name="config_animateScreenLights">false</bool>
-
     <!-- Minimum screen brightness setting allowed by power manager. -->
-    <integer name="config_screenBrightnessSettingMinimum">4</integer>
-    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.015686275</item>
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.0</item>
 
     <!-- Maximum screen brightness allowed by the power manager. -->
-    <integer name="config_screenBrightnessSettingMaximum">255</integer>
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
 
-    <!-- Default screen brightness setting set (matches stock A127F 102/255). -->
-    <integer name="config_screenBrightnessSettingDefault">102</integer>
-    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.4</item>
+    <!-- Default screen brightness setting set. -->
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.48235294</item>
 
     <!-- Screen brightness used to dim the screen while dozing. -->
-    <integer name="config_screenBrightnessDoze">4</integer>
-    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.015686275</item>
+    <integer name="config_screenBrightnessDoze">25</integer>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.08627451</item>
 
     <!-- Screen brightness used to dim the screen when user activity timeout expires. -->
-    <integer name="config_screenBrightnessDim">10</integer>
-    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.039215688</item>
-
-    <!-- Snappy smooth brightness ramp rates -->
-    <integer name="config_brightness_ramp_rate_fast">240</integer>
-    <integer name="config_brightness_ramp_rate_slow">80</integer>
+    <integer name="config_screenBrightnessDim">41</integer>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.16078432</item>
     
     <!-- Whether a software navigation bar should be shown. NOTE: in the future this may be
          autodetected from the Configuration. -->
