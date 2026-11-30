@@ -71,7 +71,6 @@ PRODUCT_PACKAGES += \
 # Camera
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider-service.samsung \
-    camera.universal3830 \
     libGrallocMapperCamera
 
 # Charger
@@ -91,7 +90,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.composer.hwc3-service.slsi \
     android.hardware.graphics.allocator@4.0-service \
-    android.hardware.graphics.mapper@4.0-impl
+    android.hardware.graphics.mapper@4.0-impl \
 
 PRODUCT_PACKAGES += \
     libGrallocWrapper
@@ -261,18 +260,18 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel \
     hardware/google/pixel/power-libperfmgr \
     hardware/google/pixel/thermal \
+    hardware/google/pixel/pixelstats \
     hardware/samsung \
     hardware/samsung_slsi/libbt \
     hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib \
     hardware/samsung_slsi-linaro/exynos/gralloc/gralloc4 \
-    hardware/samsung_slsi-linaro/camera/N23 \
-    hardware/google/pixel/pixelstats \
     hardware/samsung_slsi-linaro/exynos/libaudio/audiohal_comv1 \
     hardware/samsung_slsi-linaro/exynos/cpboot_v3
 
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.pixel \
+    pixelatoms-cpp \
     thermal_symlinks
 
 PRODUCT_COPY_FILES += \
