@@ -22,4 +22,4 @@ odm                                                     /odm                    
 /devices/platform/13500000.dwmmc2/mmc_host/*            auto                    auto    defaults        voldmanaged=sdcard:auto,encryptable=userdata
 /devices/platform/13600000.usb*                         auto                    auto    defaults        voldmanaged=usb:auto
 
-/dev/block/zram0                                        none                    swap    defaults        zramsize=2147483648
+/dev/block/zram0                                        none                    swap    defaults        zramsize=3221225472
