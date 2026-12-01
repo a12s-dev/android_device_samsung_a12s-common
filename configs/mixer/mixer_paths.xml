@@ -141,6 +141,9 @@
 	<ctl name="ADC Left Gain" value="0" />
 	<ctl name="ADC Right Gain" value="0" />
 
+	<!-- amp default off -->
+	<ctl name="Speaker Mute Switch(1:muted_0:un)" value="1" />
+
 	<!-- Common A-Box RX Path configurations -->
 	<path name="route-vpcmoutdais-to-bdsrccoms">
 		<ctl name="ABOX BD_SRCCOM0_A" value="VPCMOUT_DAI0" />
@@ -585,7 +588,7 @@
 		<ctl name="MIC1 MIC1 On" value="1" />
 		<ctl name="MIC2 MIC2 On" value="1" />
 	</path>
-    
+	
 	<path name="dev-dual-invert-mic">
 		<ctl name="INP_SEL_L" value="AMIC_R ADC_L" />
 		<ctl name="INP_SEL_R" value="AMIC_L ADC_R" />
@@ -1244,7 +1247,7 @@
 	</path>
 
 	<path name="media-mic">
-		<path name="dev-dual-mic" />
+		<path name="dev-main-mic" />
 		<path name="route-ap-record" />
 	</path>
 
@@ -2137,10 +2140,11 @@
 		<path name="media-dualmic" />
 	</path>
 
+	<!-- Stock A127FXXSDDXJ5 mixer_gains.xml -->
 	<!-- Output volume stage -->
 	<!-- media playback volume -->
 	<path name="gain-media-handset">
-        <ctl name="DAC Center Gain" value="141" />
+        <ctl name="DAC Center Gain" value="136" />
         <ctl name="DAC Gain" value="150 150" />
         <ctl name="AVC Gain" value="6" />
 	</path>
@@ -2149,7 +2153,7 @@
 	</path>
 
 	<path name="gain-media-headset">
-		<ctl name="DAC Gain" value="137 137" />
+		<ctl name="DAC Gain" value="138 138" />
 		<ctl name="DAC Center Gain" value="0" />
 	</path>
 
@@ -2604,12 +2608,12 @@
 	</path>
 
 	<path name="gain-fm_radio-headphone">
-		<ctl name="DAC Gain" value="130 130" />
+		<ctl name="DAC Gain" value="133 133" />
 		<ctl name="DAC Center Gain" value="0" />
 	</path>
 
 	<path name="gain-fm_radio-headset">
-		<ctl name="DAC Gain" value="130 130" />
+		<ctl name="DAC Gain" value="133 133" />
 		<ctl name="DAC Center Gain" value="0" />
 	</path>
 
@@ -2742,19 +2746,28 @@
 
 	<!-- recognition input volume -->
 	<path name="gain-recognition-mic">
-		<path name="gain-media-mic" />
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
+		<ctl name="ADC Left Gain" value="145" />
+		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-recognition-2nd-mic">
-		<path name="gain-media-2nd-mic" />
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
+		<ctl name="ADC Left Gain" value="145" />
+		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-recognition-headset-mic">
+		<ctl name="EAR MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-recognition-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -2788,11 +2801,15 @@
 
 	<!-- communication input volume -->
 	<path name="gain-communication-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-communication-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -2802,16 +2819,21 @@
 	</path>
 
 	<path name="gain-communication-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-communication-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="141" />
 		<ctl name="ADC Right Gain" value="141" />
 	</path>
 
 	<path name="gain-communication-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="141" />
 		<ctl name="ADC Right Gain" value="141" />
 	</path>
@@ -2824,26 +2846,35 @@
 
 	<!-- samsung voip fmc input volume -->
 	<path name="gain-samsung_voip_fmc-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-samsung_voip_fmc-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-samsung_voip_fmc-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-samsung_voip_fmc-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-samsung_voip_fmc-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -2856,26 +2887,35 @@
 
 	<!-- wificall nb input volume -->
 	<path name="gain-wificall_nb-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_nb-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_nb-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_nb-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_nb-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -2888,26 +2928,35 @@
 
 	<!-- wificall wb input volume -->
 	<path name="gain-wificall_wb-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_wb-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_wb-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_wb-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_wb-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -2920,26 +2969,35 @@
 
 	<!-- wificall evs input volume -->
 	<path name="gain-wificall_evs-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_evs-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_evs-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_evs-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-wificall_evs-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -2952,26 +3010,35 @@
 
 	<!-- Video call input volume -->
 	<path name="gain-video_call-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-video_call-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-video_call-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-video_call-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-video_call-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -2985,26 +3052,35 @@
 	<!-- CP Call Input volume -->
 	<!-- NB volume -->
 	<path name="gain-incall_nb-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-incall_nb-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-incall_nb-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-incall_nb-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-incall_nb-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3013,32 +3089,43 @@
 	</path>
 
 	<path name="gain-incall_nb-hearing-aid-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- WB volume -->
 	<path name="gain-incall_wb-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-incall_wb-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-incall_wb-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-incall_wb-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-incall_wb-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3047,32 +3134,43 @@
 	</path>
 
 	<path name="gain-incall_wb-hearing-aid-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- VoLTE CP NB input volume -->
 	<path name="gain-volte_cp_nb-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_nb-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_nb-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_nb-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_nb-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3081,32 +3179,43 @@
 	</path>
 
 	<path name="gain-volte_cp_nb-hearing-aid-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- VoLTE CP WB input volume -->
 	<path name="gain-volte_cp_wb-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_wb-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_wb-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_wb-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_wb-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3115,32 +3224,43 @@
 	</path>
 
 	<path name="gain-volte_cp_wb-hearing-aid-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- EVS Input volume -->
 	<path name="gain-volte_cp_evs-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_evs-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_evs-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_evs-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_cp_evs-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3149,32 +3269,43 @@
 	</path>
 
 	<path name="gain-volte_cp_evs-hearing-aid-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- VoLTE VT CP NB input volume -->
 	<path name="gain-volte_vt_cp_nb-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_nb-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_nb-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_nb-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_nb-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3183,32 +3314,43 @@
 	</path>
 
 	<path name="gain-volte_vt_cp_nb-hearing-aid-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- VoLTE VT CP WB input volume -->
 	<path name="gain-volte_vt_cp_wb-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_wb-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_wb-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_wb-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_wb-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3217,32 +3359,43 @@
 	</path>
 
 	<path name="gain-volte_vt_cp_wb-hearing-aid-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- EVS VT Input volume -->
 	<path name="gain-volte_vt_cp_evs-handset-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_evs-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_evs-dex-speaker-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_evs-headset-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-volte_vt_cp_evs-headphone-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3251,38 +3404,46 @@
 	</path>
 
 	<path name="gain-volte_vt_cp_evs-hearing-aid-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
+		<ctl name="SUB MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- TTY Mode Input volume -->
 	<path name="gain-tty_mode-vco-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-tty_mode-full-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="130" />
 		<ctl name="ADC Right Gain" value="130" />
 	</path>
 
 	<path name="gain-tty_mode-hco-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="130" />
 		<ctl name="ADC Right Gain" value="130" />
 	</path>
 
 	<!-- AP TTY Mode Input volume -->
 	<path name="gain-ap_tty_mode-vco-mic">
+		<ctl name="MAIN MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-ap_tty_mode-full-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="130" />
 		<ctl name="ADC Right Gain" value="130" />
 	</path>
 
 	<path name="gain-ap_tty_mode-hco-mic">
+		<ctl name="EAR MIC Gain" value="1" />
 		<ctl name="ADC Left Gain" value="130" />
 		<ctl name="ADC Right Gain" value="130" />
 	</path>
@@ -3364,38 +3525,55 @@
 
 	<!-- Loopback Input (no delay) -->
 	<path name="gain-loopback-mic">
+		<ctl name="MAIN MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="133" />
 		<ctl name="ADC Right Gain" value="133" />
 	</path>
 
 	<path name="gain-loopback-2nd-mic">
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="143" />
 		<ctl name="ADC Right Gain" value="143" />
 	</path>
 
 	<!-- Packet Loopback Input -->
 	<path name="gain-loopback_packet-mic">
+		<ctl name="MAIN MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-loopback_packet-2nd-mic">
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-loopback_packet-headset-mic">
+		<ctl name="EAR MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-loopback_packet-dualmic">
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
+		<ctl name="ADC Left Gain" value="145" />
+		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-loopback_packet-handset-dualmic">
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
+		<ctl name="ADC Left Gain" value="145" />
+		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-loopback_packet-speaker-dualmic">
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
+		<ctl name="ADC Left Gain" value="145" />
+		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<!-- Packet Loopback incallmusic input -->
@@ -3405,16 +3583,19 @@
 
 	<!-- Realtime Loopback Input -->
 	<path name="gain-realtimeloopback-mic">
+		<ctl name="MAIN MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-realtimeloopback-2nd-mic">
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-realtimeloopback-headset-mic">
+		<ctl name="EAR MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
@@ -3424,41 +3605,53 @@
 
 	<!-- echo(rms) test input volume -->
 	<path name="gain-echo_test-mic">
+		<ctl name="MAIN MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-echo_test-2nd-mic">
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-echo_test-dualmic">
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-echo_test-multi-mic">
-		<ctl name="ADC Left Gain" value="145" />
-		<ctl name="ADC Right Gain" value="145" />
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
+		<ctl name="ADC Left Gain" value="127" />
+		<ctl name="ADC Right Gain" value="129" />
 	</path>
 
 	<path name="gain-echo_thd_test-mic">
+		<ctl name="MAIN MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-echo_thd_test-2nd-mic">
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-echo_thd_test-dualmic">
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
 
 	<path name="gain-echo_thd_test-multi-mic">
+		<ctl name="MAIN MIC Gain" value="2" />
+		<ctl name="SUB MIC Gain" value="2" />
 		<ctl name="ADC Left Gain" value="145" />
 		<ctl name="ADC Right Gain" value="145" />
 	</path>
