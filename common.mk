@@ -46,9 +46,16 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     SamsungDAP
 
-# Doze
-PRODUCT_PACKAGES += \
-    SamsungDoze
+# Exclude unused Lineage-only subdirs in hardware/samsung and hardware/google/pixel
+# (vendor/aospa provides vendor.lineage.health-service.default without hardware/lineage/interfaces or lineage-sdk)
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -hardware/samsung/aidl/livedisplay \
+    -hardware/samsung/aidl/powershare \
+    -hardware/samsung/aidl/touch \
+    -hardware/samsung/packages/AdvancedDisplay \
+    -hardware/samsung/packages/Doze \
+    -hardware/google/pixel/powershare \
+    -hardware/google/pixel/touch
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml \
@@ -260,7 +267,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(COMMON_PATH) \
     hardware/google/interfaces \
-    hardware/google/pixel \
     hardware/google/pixel/power-libperfmgr \
     hardware/google/pixel/thermal \
     hardware/google/pixel/pixelstats \
