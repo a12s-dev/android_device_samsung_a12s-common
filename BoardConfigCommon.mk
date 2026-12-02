@@ -18,18 +18,18 @@ COMMON_PATH := device/samsung/a12s-common
 ## Inherit proprietary vendor configuartion
 include vendor/samsung/a12s-common/BoardConfigVendor.mk
 
-## Architecture (Exynos 850: 8x ARM Cortex-A55, ARMv8.2-A with LSE/FP16/DotProd)
+## Architecture (baseline ARMv8-A to avoid SIGILL / signal 4 in recovery update-binary on Exynos 850)
 TARGET_ARCH := arm64
-TARGET_ARCH_VARIANT := armv8-2a-dotprod
+TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_VARIANT := cortex-a55
+TARGET_CPU_VARIANT := generic
 
 ## Architecture (Secondary)
 TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv8-2a
+TARGET_2ND_ARCH_VARIANT := armv8-a
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := cortex-a55
+TARGET_2ND_CPU_VARIANT := generic
 
 ## Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
