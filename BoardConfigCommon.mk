@@ -37,8 +37,7 @@ $(call soong_config_set,exynos_audio,PREDEFINED_LOW_CAPTURE_DURATION,20)
 $(call soong_config_set,exynos_audio,PROXY_LIBRARY,//device/samsung/a12s-common:libaudioproxy)
 
 ## Boot Image
-BOARD_BOOTIMG_HEADER_VERSION := 2
-BOARD_CUSTOM_BOOTIMG := true
+BOARD_BOOT_HEADER_VERSION := 2
 BOARD_DTB_OFFSET := 0x00000000
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_BASE := 0x10000000
@@ -54,7 +53,7 @@ BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
-BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
+BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 ## Camera - main (SS0: S5KGM2), front (SS1: SR846/S5K4HA), ultra wide (SS3: GC5035), macro (SS4: GC02M1)
 $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
@@ -88,7 +87,6 @@ BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := \
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 104857600
 BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 104857600
 BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 104857600
--include vendor/lineage/config/BoardConfigReservedSize.mk
 
 ## Filesystem (ext4 on system/system_ext/product for GApps sideloading + reserved space; EROFS LZ4HC on vendor/odm)
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
@@ -112,6 +110,7 @@ TARGET_USES_VULKAN := true
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_SOURCE := kernel/samsung/exynos850
+TARGET_PREBUILT_KERNEL := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/arm64/boot/Image
 
 # Init
 $(call soong_config_set,libinit,vendor_init_lib,//device/samsung/a12s-common:libinit_exynos3830)
@@ -162,6 +161,7 @@ BOARD_DTB_CFG := $(COMMON_PATH)/configs/kernel/$(TARGET_SOC).cfg
 
 ## DTBO
 BOARD_KERNEL_SEPARATED_DTBO := true
+BOARD_PREBUILT_DTBOIMAGE := $(PRODUCT_OUT)/prebuilt_dtbo.img
 BOARD_DTBO_CFG := $(COMMON_PATH)/configs/kernel/$(TARGET_DEVICE).cfg
 
 ## Properties
@@ -186,7 +186,6 @@ VENDOR_SECURITY_PATCH := 2024-10-01
 
 ## SELinux
 BOARD_SEPOLICY_TEE_FLAVOR := teegris
-include device/lineage/sepolicy/exynos/sepolicy.mk
 include device/samsung_slsi/sepolicy/sepolicy.mk
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor

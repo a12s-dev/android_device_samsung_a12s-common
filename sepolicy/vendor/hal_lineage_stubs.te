@@ -1,0 +1,7 @@
+# Stub domain/exec types referenced by device/samsung_slsi/sepolicy/common/vendor
+# when device/lineage/sepolicy is not included (vendor/aospa already defines hal_lineage_health*).
+type hal_lineage_powershare_default, domain;
+type hal_lineage_powershare_default_exec, exec_type, vendor_file_type, file_type;
+
+type hal_lineage_touch_default, domain;
+type hal_lineage_touch_default_exec, exec_type, vendor_file_type, file_type;
