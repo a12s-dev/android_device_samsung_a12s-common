@@ -85,6 +85,9 @@ BOARD_SAMSUNG_DYNAMIC_PARTITIONS_PARTITION_LIST := \
     product \
     odm
 
+BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 104857600
+BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := 104857600
+BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 104857600
 -include vendor/lineage/config/BoardConfigReservedSize.mk
 
 ## Filesystem (ext4 on system/system_ext/product for GApps sideloading + reserved space; EROFS LZ4HC on vendor/odm)
