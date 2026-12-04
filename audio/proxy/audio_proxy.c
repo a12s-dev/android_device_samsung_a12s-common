@@ -242,6 +242,11 @@ static int get_pcm_device_number(void *proxy, void *proxy_stream)
                 pcm_device_number = PRIMARY_PLAYBACK_DEVICE;
                 break;
 
+            case ASTREAM_PLAYBACK_INCALL_MUSIC:
+                // TODO verify on-device PCM
+                pcm_device_number = PRIMARY_PLAYBACK_DEVICE;
+                break;
+
             case ASTREAM_PLAYBACK_FAST:
                 pcm_device_number = FAST_PLAYBACK_DEVICE;
                 break;
@@ -1949,6 +1954,13 @@ void *proxy_create_playback_stream(void *proxy, int type, void *config, char *ad
                 aproxy->primary_out = apstream;
             else
                 ALOGE("proxy-%s: Primary Output Proxy Stream is already created!!!", __func__);
+            break;
+
+        case ASTREAM_PLAYBACK_INCALL_MUSIC:
+            // TODO verify on-device PCM
+            apstream->sound_card = PRIMARY_PLAYBACK_CARD;
+            apstream->sound_device = get_pcm_device_number(aproxy, apstream);
+            apstream->pcmconfig = pcm_config_primary_playback;
             break;
 
         case ASTREAM_PLAYBACK_DEEP_BUFFER:
