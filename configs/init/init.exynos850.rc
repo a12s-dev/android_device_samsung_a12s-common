@@ -706,12 +706,13 @@ on fs
 #load ecd firmware
     write /proc/ecd/load_firmware 1
 
-# Set watchdog timer to 30 seconds and pet it every 10 seconds to get a 20 second margin
-service watchdogd /system/bin/watchdogd 10 20
-     user root
-     class core
-     oneshot
-     seclabel u:r:watchdogd:s0
+# Set watchdog timer to 40 seconds and pet it every 10 seconds to get a 30 second margin
+# Increase watchdogd priority for keeping up schedule
+service watchdogd /system/bin/watchdogd 10 30
+    class core
+    oneshot
+    priority -10
+    seclabel u:r:watchdogd:s0
 
 # sensorhub fw
 on post-fs

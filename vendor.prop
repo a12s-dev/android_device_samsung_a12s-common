@@ -1,5 +1,5 @@
 ## Adoptable Storage
-ro.crypto.volume.options=aes-256-xts:aes-256-cts:v2
+ro.crypto.volume.filenames_mode=aes-256-cts
 
 ## Audio
 audio.offload.min.duration.secs=30
@@ -48,12 +48,6 @@ ro.surface_flinger.supports_background_blur=0
 ## Media
 debug.stagefright.c2inputsurface=-1
 media.c2.hal.selection=aidl
-
-## Metadata Encryption
-ro.crypto.dm_default_key.options_format.version=2
-# Call deleteAllKeys if vold detects a factory reset
-ro.crypto.metadata_init_delete_all_keys.enabled=true
-ro.crypto.volume.metadata.method=dm-default-key
 
 # IncrementalFS
 ro.incremental.enable=true
