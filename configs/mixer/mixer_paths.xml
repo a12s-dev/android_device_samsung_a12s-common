@@ -141,6 +141,9 @@
 	<ctl name="ADC Left Gain" value="0" />
 	<ctl name="ADC Right Gain" value="0" />
 
+	<!-- amp default off -->
+	<ctl name="Speaker Mute Switch(1:muted_0:un)" value="1" />
+
 	<!-- Common A-Box RX Path configurations -->
 	<path name="route-vpcmoutdais-to-bdsrccoms">
 		<ctl name="ABOX BD_SRCCOM0_A" value="VPCMOUT_DAI0" />
@@ -916,6 +919,18 @@
 		<ctl name="ABOX Sound Type" value="BTVOICE" />
 	</path>
 
+	<path name="incall_music-handset">
+		<path name="route-ap-music-to-cp-tx" />
+	</path>
+
+	<path name="incall_music-speaker">
+		<path name="route-ap-music-to-cp-tx" />
+	</path>
+
+	<path name="incall_music-headset">
+		<path name="route-ap-music-to-cp-tx" />
+	</path>
+
 	<!-- VoiceCall CP NB -->
 	<path name="incall_nb-handset">
 		<path name="incall-handset" />
@@ -1244,7 +1259,7 @@
 	</path>
 
 	<path name="media-mic">
-		<path name="dev-dual-mic" />
+		<path name="dev-main-mic" />
 		<path name="route-ap-record" />
 	</path>
 
@@ -2139,6 +2154,20 @@
 
 	<!-- Output volume stage -->
 	<!-- media playback volume -->
+	<path name="gain-incall_music-handset">
+		<ctl name="DAC Center Gain" value="150" />
+		<ctl name="DAC Gain" value="150 150" />
+		<ctl name="AVC Gain" value="6" />
+	</path>
+
+	<path name="gain-incall_music-speaker">
+	</path>
+
+	<path name="gain-incall_music-headset">
+		<ctl name="DAC Gain" value="150 150" />
+		<ctl name="DAC Center Gain" value="0" />
+	</path>
+
 	<path name="gain-media-handset">
         <ctl name="DAC Center Gain" value="141" />
         <ctl name="DAC Gain" value="150 150" />
