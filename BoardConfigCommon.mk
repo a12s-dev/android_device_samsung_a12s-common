@@ -72,7 +72,7 @@ $(call soong_config_set_bool,exynos_camera,uses_slsi_vendor_tags,true)
 
 ## Display
 BOARD_MINIMUM_DISPLAY_BRIGHTNESS := 1
-TARGET_SCREEN_DENSITY := 280
+TARGET_SCREEN_DENSITY := 300
 
 ## Dynamic Partitions
 BOARD_SUPER_PARTITION_SIZE := 5557452800
