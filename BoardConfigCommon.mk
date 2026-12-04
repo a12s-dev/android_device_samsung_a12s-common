@@ -62,7 +62,7 @@ $(call soong_config_set,samsungCameraVars,extra_ids,52,54) # ID=52 is depth came
 
 ## Display
 BOARD_MINIMUM_DISPLAY_BRIGHTNESS := 1
-TARGET_SCREEN_DENSITY := 280
+TARGET_SCREEN_DENSITY := 300
 
 ## Dynamic Partitions
 BOARD_SUPER_PARTITION_SIZE := 5557452800
