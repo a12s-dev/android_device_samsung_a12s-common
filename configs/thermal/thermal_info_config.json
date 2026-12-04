@@ -88,5 +88,18 @@
             "Multiplier": 0.001
         }
     ],
-    "CoolingDevices": []
+    "CoolingDevices": [
+        {
+            "Name": "thermal-cpufreq-0",
+            "Type": "CPU"
+        },
+        {
+            "Name": "thermal-cpufreq-1",
+            "Type": "CPU"
+        },
+        {
+            "Name": "thermal-gpufreq-0",
+            "Type": "GPU"
+        }
+    ]
 }
