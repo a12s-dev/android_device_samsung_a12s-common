@@ -35,7 +35,10 @@ def IncrementalOTA_InstallEnd(info):
 
 def AddImage(info, basename, dest):
   name = basename
-  data = info.input_zip.read("IMAGES/" + basename)
+  path = "IMAGES/" + basename
+  if path not in info.input_zip.namelist():
+    return
+  data = info.input_zip.read(path)
   common.ZipWriteStr(info.output_zip, name, data)
   info.script.AppendExtra('package_extract_file("%s", "%s");' % (name, dest))
 
@@ -51,8 +54,10 @@ def PrintInfo(info, dest):
   info.script.Print("Patching {} image unconditionally...".format(dest.split('/')[-1]))
 
 def OTA_InstallEnd(info):
-  PrintInfo(info, "/dev/block/by-name/dtbo")
-  AddImage(info, "dtbo.img", "/dev/block/by-name/dtbo")
-  PrintInfo(info, "/dev/block/by-name/vbmeta")
-  AddImage(info, "vbmeta.img", "/dev/block/by-name/vbmeta")
+  if "IMAGES/dtbo.img" in info.input_zip.namelist():
+    PrintInfo(info, "/dev/block/by-name/dtbo")
+    AddImage(info, "dtbo.img", "/dev/block/by-name/dtbo")
+  if "IMAGES/vbmeta.img" in info.input_zip.namelist():
+    PrintInfo(info, "/dev/block/by-name/vbmeta")
+    AddImage(info, "vbmeta.img", "/dev/block/by-name/vbmeta")
   return
