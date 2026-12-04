@@ -311,3 +311,9 @@ PRODUCT_CFI_INCLUDE_PATHS += hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_li
 
 # Legacy 4.19 kernel: skip VINTF kernel requirement enforcement
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+
+# a12s debug: keep adb (USB debugging) enabled on boot for userdebug builds
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    ro.adb.secure=0 \
+    persist.sys.usb.config=adb,mtp
