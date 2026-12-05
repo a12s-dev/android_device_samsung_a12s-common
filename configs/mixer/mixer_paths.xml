@@ -974,7 +974,36 @@
 		<path name="incall_nb-hearing-aid" />
 	</path>
 
-	<!-- VoLTECall CP NB -->
+	<!-- Incall Music (AP media into CP uplink) -->
+<path name="incall_music-handset">
+    <path name="incall-handset" />
+    <path name="route-wdma4-to-txse" />
+    <path name="route-txse-to-vpcmindai0" />
+    <ctl name="ABOX Sound Type" value="VOICE" />
+</path>
+<path name="incall_music-speaker">
+    <path name="incall-speaker" />
+    <path name="route-wdma4-to-txse" />
+    <path name="route-txse-to-vpcmindai0" />
+    <ctl name="ABOX Sound Type" value="SPEAKER" />
+</path>
+<path name="incall_music-headset">
+    <path name="incall-headset" />
+    <path name="route-wdma4-to-txse" />
+    <path name="route-txse-to-vpcmindai0" />
+    <ctl name="ABOX Sound Type" value="HEADSET" />
+</path>
+<path name="incall_music-headphone">
+    <path name="incall_music-headset" />
+</path>
+<path name="incall_music-bt-sco-headset">
+    <path name="incall-bt-sco-headset" />
+    <path name="route-wdma4-to-txse" />
+    <path name="route-txse-to-vpcmindai3" />
+    <ctl name="ABOX Sound Type" value="BTVOICE" />
+</path>
+
+<!-- VoLTECall CP NB -->
 	<path name="volte_cp_nb-handset">
 		<path name="incall_nb-handset" />
 	</path>
