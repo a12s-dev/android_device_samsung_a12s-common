@@ -29,7 +29,7 @@
             "Name": "MemFreq",
             "Path": "/sys/devices/platform/17000010.devfreq_mif/devfreq/17000010.devfreq_mif/scaling_devfreq_min",
             "Values": [
-                "-1",
+                "0",
                 "1539000",
                 "421000"
             ],
@@ -39,12 +39,11 @@
             "Name": "GPUMinFreq",
             "Path": "/sys/kernel/gpu/gpu_min_clock",
             "Values": [
-                "-1",
+                "0",
                 "598000",
                 "377000",
                 "156000",
-                "100000",
-                "0"
+                "100000"
             ],
             "ResetOnInit": true
         },
@@ -52,7 +51,7 @@
             "Name": "GPUMaxFreq",
             "Path": "/sys/kernel/gpu/gpu_max_clock",
             "Values": [
-                "-1",
+                "0",
                 "598000",
                 "377000",
                 "156000"

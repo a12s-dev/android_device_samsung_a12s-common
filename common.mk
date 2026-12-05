@@ -125,6 +125,9 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/bootlog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/bootlog.rc \
     $(LOCAL_PATH)/configs/init/bootlog.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/bootlog.sh
 
+# IMS
+$(call inherit-product, hardware/lineage/generic-ims/ims.mk)
+
 # Kernel
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
