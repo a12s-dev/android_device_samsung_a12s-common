@@ -6,6 +6,7 @@
             "Values": [
                 "2002000",
                 "1456000",
+                "1300000",
                 "1053000",
                 "806000",
                 "0"
@@ -18,7 +19,32 @@
             "Values": [
                 "2002000",
                 "1742000",
+                "1586000",
                 "1456000",
+                "0"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUMinFreq",
+            "Path": "/sys/power/cpufreq_min_limit",
+            "Values": [
+                "0",
+                "2002000",
+                "1742000",
+                "1456000",
+                "1300000",
+                "1157000"
+            ],
+            "DefaultIndex": 0,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "CPUMaxFreq",
+            "Path": "/sys/power/cpufreq_max_limit",
+            "Values": [
+                "2002000",
                 "1586000",
                 "0"
             ],
@@ -31,8 +57,12 @@
             "Values": [
                 "0",
                 "1539000",
-                "421000"
+                "1352000",
+                "1014000",
+                "845000",
+                "676000"
             ],
+            "DefaultIndex": 0,
             "ResetOnInit": true
         },
         {
@@ -40,11 +70,14 @@
             "Path": "/sys/kernel/gpu/gpu_min_clock",
             "Values": [
                 "0",
+                "1001000",
+                "865000",
+                "754000",
                 "598000",
-                "377000",
-                "156000",
-                "100000"
+                "433000",
+                "377000"
             ],
+            "DefaultIndex": 0,
             "ResetOnInit": true
         },
         {
@@ -52,19 +85,22 @@
             "Path": "/sys/kernel/gpu/gpu_max_clock",
             "Values": [
                 "0",
+                "754000",
                 "598000",
-                "377000",
-                "156000"
+                "433000",
+                "377000"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
         },
         {
-            "Name": "CPUMaxFreq",
-            "Path": "/sys/power/cpufreq_max_limit",
+            "Name": "TopAppSchedTuneBoost",
+            "Path": "/dev/stune/top-app/schedtune.boost",
             "Values": [
-                "2002000",
-                "0"
+                "0",
+                "10",
+                "15",
+                "20"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -126,7 +162,7 @@
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "377000"
+            "Value": "433000"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -136,32 +172,56 @@
         },
         {
             "PowerHint": "INTERACTION",
-            "Node": "EmsTuneReqMode",
+            "Node": "CPUMinFreq",
             "Duration": 0,
-            "Value": "0"
+            "Value": "1300000"
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "156000"
+            "Value": "598000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "MemFreq",
+            "Duration": 0,
+            "Value": "1014000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "TopAppSchedTuneBoost",
+            "Duration": 0,
+            "Value": "15"
         },
         {
             "PowerHint": "LAUNCH",
-            "Node": "CPUNormalClusterMinFreq",
-            "Duration": 3000,
+            "Node": "CPUMinFreq",
+            "Duration": 2000,
             "Value": "2002000"
         },
         {
             "PowerHint": "LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 1000,
+            "Value": "598000"
+        },
+        {
+            "PowerHint": "LAUNCH",
             "Node": "MemFreq",
-            "Duration": 3000,
+            "Duration": 2000,
             "Value": "1539000"
         },
         {
             "PowerHint": "LAUNCH",
+            "Node": "TopAppSchedTuneBoost",
+            "Duration": 1500,
+            "Value": "20"
+        },
+        {
+            "PowerHint": "LAUNCH",
             "Node": "KernelAppStartNotify",
-            "Duration": 3000,
+            "Duration": 2000,
             "Value": "1"
         },
         {
@@ -172,7 +232,7 @@
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
-            "Node": "CPUNormalClusterMinFreq",
+            "Node": "CPUMinFreq",
             "Duration": 1000,
             "Value": "2002000"
         },
@@ -220,7 +280,7 @@
         },
         {
             "PowerHint": "CAMERA_SHOT",
-            "Node": "CPUNormalClusterMinFreq",
+            "Node": "CPUMinFreq",
             "Duration": 500,
             "Value": "2002000"
         },
@@ -252,52 +312,34 @@
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "156000"
+            "Value": "754000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "MemFreq",
+            "Duration": 0,
+            "Value": "1539000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "TopAppSchedTuneBoost",
+            "Duration": 0,
+            "Value": "15"
         },
         {
             "PowerHint": "LOW_POWER",
-            "Node": "CPUNormalClusterMaxFreq",
+            "Node": "CPUMaxFreq",
             "Duration": 0,
-            "Value": "2002000"
+            "Value": "1586000"
         },
         {
-            "PowerHint": "ML_ACC",
-            "Node": "PMQoSCpuDmaLatency",
-            "Duration": 2000,
-            "Value": "0x0000002c"
-        },
-        {
-            "PowerHint": "FIXED_PERFORMANCE",
-            "Node": "CPUNormalClusterMinFreq",
-            "Duration": 0,
-            "Value": "2002000"
-        },
-        {
-            "PowerHint": "FIXED_PERFORMANCE",
-            "Node": "CPUNormalClusterMaxFreq",
-            "Duration": 0,
-            "Value": "2002000"
-        },
-        {
-            "PowerHint": "FIXED_PERFORMANCE",
+            "PowerHint": "LOW_POWER",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "598000"
+            "Value": "433000"
         },
         {
-            "PowerHint": "FIXED_PERFORMANCE",
-            "Node": "GPUMinFreq",
-            "Duration": 0,
-            "Value": "598000"
-        },
-        {
-            "PowerHint": "FIXED_PERFORMANCE",
-            "Node": "EmsTuneReqMode",
-            "Duration": 0,
-            "Value": "0"
-        },
-        {
-            "PowerHint": "DISPLAY_INACTIVE",
+            "PowerHint": "LOW_POWER",
             "Node": "EmsTuneReqMode",
             "Duration": 0,
             "Value": "1"
