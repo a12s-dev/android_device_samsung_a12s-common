@@ -29,3 +29,7 @@ type sysfs_mem_boost_writable, sysfs_type, rw_fs_type, fs_type;
 type sysfs_v4l, sysfs_type, r_fs_type, fs_type;
 type sysfs_mmc_host, fs_type, sysfs_type;
 type sysfs_gps, fs_type, sysfs_type, mlstrustedobject;
+
+# AOSPA/PenguinOS vendor/aospa/sepolicy/vendor/hal_lineage_health_default.te stubs on Exynos
+type vendor_sysfs_battery_supply, fs_type, sysfs_type;
+type vendor_sysfs_usb_supply, fs_type, sysfs_type;

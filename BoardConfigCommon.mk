@@ -110,7 +110,7 @@ TARGET_USES_VULKAN := true
 BOARD_KERNEL_IMAGE_NAME := Image
 TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_SOURCE := kernel/samsung/exynos850
-TARGET_PREBUILT_KERNEL := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/arm64/boot/Image
+TARGET_PREBUILT_KERNEL = $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/arm64/boot/Image
 
 # Init
 $(call soong_config_set,libinit,vendor_init_lib,//device/samsung/a12s-common:libinit_exynos3830)

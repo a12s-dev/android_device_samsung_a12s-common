@@ -77,11 +77,12 @@ $(KERNEL_CONFIG): $(ALL_KERNEL_DEFCONFIG_SRCS) $(DTC)
 	@echo "Building Kernel Config"
 	$(call make-kernel-config,$(KERNEL_OUT),$(ALL_KERNEL_DEFCONFIG_SRCS))
 
-$(TARGET_PREBUILT_KERNEL): $(KERNEL_CONFIG) $(DTC)
+KERNEL_IMG := $(KERNEL_OUT)/arch/$(KERNEL_ARCH)/boot/$(BOARD_KERNEL_IMAGE_NAME)
+$(KERNEL_IMG): $(KERNEL_CONFIG) $(DTC)
 	@echo "Building Kernel Image ($(BOARD_KERNEL_IMAGE_NAME))"
 	$(call internal-make-kernel-target,$(KERNEL_OUT),$(BOARD_KERNEL_IMAGE_NAME))
 
-$(PRODUCT_OUT)/kernel: $(TARGET_PREBUILT_KERNEL)
+$(PRODUCT_OUT)/kernel: $(KERNEL_IMG)
 	$(transform-prebuilt-to-target)
 
 ifeq ($(BOARD_INCLUDE_DTB_IN_BOOTIMG),true)
