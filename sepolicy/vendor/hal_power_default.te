@@ -5,6 +5,7 @@ allow hal_power_default {
     sysfs_battery_writable
     sysfs_decon
     sysfs_int_writable
+    sysfs_gpu
     sysfs_gpu_writable
     sysfs_mif_writable
     sysfs_mali_writable
@@ -16,6 +17,7 @@ allow hal_power_default {
     sysfs_battery_writable
     sysfs_ems_writable
     sysfs_int_writable
+    sysfs_gpu
     sysfs_gpu_writable
     sysfs_mif_writable
     sysfs_mali_writable
