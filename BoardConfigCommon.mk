@@ -182,7 +182,6 @@ VENDOR_SECURITY_PATCH := 2024-10-01
 
 ## SELinux
 BOARD_SEPOLICY_TEE_FLAVOR := teegris
-# evolution: lineage sepolicy not present
 -include device/lineage/sepolicy/exynos/sepolicy.mk
 include device/samsung_slsi/sepolicy/sepolicy.mk
 
