@@ -22,4 +22,5 @@ odm                                                     /odm                    
 /devices/platform/13500000.dwmmc2/mmc_host/*            auto                    auto    defaults        voldmanaged=sdcard:auto,encryptable=userdata
 /devices/platform/13600000.usb*                         auto                    auto    defaults        voldmanaged=usb:auto
 
+# NOTE: real swap is 2GB via vendor fstab.ramplus; the 3GB line here is inert
 /dev/block/zram0                                        none                    swap    defaults        zramsize=3221225472
