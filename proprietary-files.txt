@@ -270,3 +270,7 @@ vendor/lib64/liblivefocus_preview_engine.so
 vendor/lib/liblivefocus_preview_interface.so
 vendor/lib64/liblivefocus_preview_interface.so
 vendor/etc/beauty/settings.dat
+
+# Camera secondary deps (stock A127FXXSDDXJ5)
+vendor/lib/libmpbase.so
+vendor/lib64/libmpbase.so
