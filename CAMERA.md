@@ -136,3 +136,60 @@ These were added to `proprietary_vendor_samsung_a12s-common` (lib + lib64 +
    `proprietary-files.txt` and the vendor repo stay reproducible.
 
 > Status: blobs reconstructed & pushed. Steps 1–4 require an Evo build.
+
+---
+
+## 6. Final findings (this pass)
+
+**The N23 HAL is the processing engine, and it is feature‑complete for exynos3830.**
+`hal3/exynos3830/ExynosCameraConfig.h` already enables: HW + SW remosaic
+(`SUPPORT_SENSOR_REMOSAIC_HW/SW`, `SUPPORT_REMOSAIC_CAPTURE/DNG`,
+`USE_PURE_BAYER_REMOSAIC_REPROCESSING`), `USE_3DNR_ALWAYS`, MFNR/HDR vendor tags
+(`SUPPORT_VENDOR_TAG_MULTI_FRAME_DENOISE`, `_3DHDR`, `SUPPORT_VENDOR_TAG_HDR`),
+`OIS_CAPTURE`, always‑on face detect, SW VDIS, long exposure, x10 zoom, UHD/WQHD
+recording. So the ISP output is already close to stock; it is not fixed by adding
+blobs.
+
+**The stock plugin blobs are largely *not consumed* by the N23 HAL.**
+The N23 HAL `dlopen`s only `libmfb.so` literally, and its PlugIn framework loads
+its own family (`libexynoscamera_{arcsoftfusion,combine_*,exynoslec,fakefusion,
+hifills,hifi,lowlightshot,vdis,vpl}_plugin.so`) — none of which exist on the a12s.
+The a12s stock plugins (`libLocalTM_*`, `libBeauty_v4`, `libDualCamBokehCapture`,
+`libremosaiclib_s5kgm2_cpu`, …) are therefore inert here. Their real consumers
+were the stock (Android 13) HAL.
+
+**Therefore** the reconstruction keeps the stock libs that are **safe to ship**
+(all dependencies resolve) and useful if anything links/loads them:
+
+| Shipped | Role |
+|---|---|
+| `libremosaiclib_s5kgm2_cpu.so` | GM2 software‑remosaic engine (`libremosaic_wrapper.so` dlopens it) |
+| `libexynoscamera_tdnr_plugin.so` | stock TDNR entry (deps: `libexynoscamera_plugin`, `libexynosutils`, `libmfb`) |
+| `libLocalTM_capture_core` / `libLocalTM_wrapper` | local tone mapping |
+| `libFace_Landmark_API`, `libHprFace_GAE_api`, `libHpr_RecGAE_cvFeature` | face landmarks / recognition |
+| `libOpenCv.camera.samsung.so` | vision helper |
+| `libhigh_dynamic_range_bokeh.so` | HDR bokeh |
+| `libmpbase.so` | shared base for the above |
+| `etc/beauty/settings.dat` | beauty defaults |
+
+Dropped (would need a deep, missing Samsung web — `libdualcam_refocus_*`,
+`libsecfr_engine/model`, biometrics face NDK — and are unused by the N23 HAL):
+`libBeauty_v4`, `libDualCamBokehCapture`, `libbeautyshot.arcsoft`,
+`libface_landmark_lite.arcsoft`, `libFaceService`, `libvideobeauty*`,
+`liblivefocus_*`.
+
+**No "one flag" win.** `USE_3DNR_ALWAYS` is already on; `USE_GYRO_HISTORY_FOR_TNR`
+can't be used (the A12s has **no gyroscope**); `USE_HW_BEAUTY_CONTROL` is off
+because the a12s did beauty in SW (ArcSoft).
+
+## 7. Where real "stock parity" effort goes next
+1. **Aperture engine** (`patches/0005-aperture-mfnr-ltm-low-fps.patch`,
+   `app/native/src/aperture_camera_engine.cpp`): widen MFNR frames, add a
+   noise‑index‑driven denoise profile and stock‑style LTM curve; this is the
+   user‑visible JPEG quality path.
+2. **N23 HAL tuning** for exynos3830 (scene/3AA/LTM parameters) — validate on
+   device per sensor.
+3. **Optionally** the stock‑HAL path (`vendor.samsung.hardware.camera.provider@
+   4.0-legacy.so` + `libexynoscamera3` + `hw/camera.exynos850.so` + the UniHAL
+   apex) — the only way to run the *actual* stock processing, but Android‑13
+   blobs on an Android‑16 ROM is high‑risk and would need bring‑up.
