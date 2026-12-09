@@ -233,8 +233,6 @@ vendor/etc/init/init.ramplus.rc
 vendor/lib/libmpbase.so
 vendor/lib64/libmpbase.so
 vendor/lib64/libremosaiclib_s5kgm2_cpu.so
-vendor/lib/libexynoscamera_tdnr_plugin.so
-vendor/lib64/libexynoscamera_tdnr_plugin.so
 vendor/lib/libLocalTM_capture_core.camera.samsung.so
 vendor/lib64/libLocalTM_capture_core.camera.samsung.so
 vendor/lib/libLocalTM_wrapper.camera.samsung.so
