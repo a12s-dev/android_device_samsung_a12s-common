@@ -229,7 +229,9 @@ vendor/etc/wifi/slsi_reg_database.bin
 vendor/etc/fstab.ramplus
 vendor/etc/init/init.ramplus.rc
 
-# Camera processing (stock A127FXXSDDXJ5) - reconstructed
+# Camera processing (stock A127FXXSDDXJ5)
+vendor/lib/libmpbase.so
+vendor/lib64/libmpbase.so
 vendor/lib64/libremosaiclib_s5kgm2_cpu.so
 vendor/lib/libexynoscamera_tdnr_plugin.so
 vendor/lib64/libexynoscamera_tdnr_plugin.so
@@ -237,10 +239,6 @@ vendor/lib/libLocalTM_capture_core.camera.samsung.so
 vendor/lib64/libLocalTM_capture_core.camera.samsung.so
 vendor/lib/libLocalTM_wrapper.camera.samsung.so
 vendor/lib64/libLocalTM_wrapper.camera.samsung.so
-vendor/lib/libBeauty_v4.camera.samsung.so
-vendor/lib64/libBeauty_v4.camera.samsung.so
-vendor/lib/libDualCamBokehCapture.camera.samsung.so
-vendor/lib64/libDualCamBokehCapture.camera.samsung.so
 vendor/lib/libFace_Landmark_API.camera.samsung.so
 vendor/lib64/libFace_Landmark_API.camera.samsung.so
 vendor/lib/libHprFace_GAE_api.camera.samsung.so
@@ -249,28 +247,6 @@ vendor/lib/libHpr_RecGAE_cvFeature_v1.0.camera.samsung.so
 vendor/lib64/libHpr_RecGAE_cvFeature_v1.0.camera.samsung.so
 vendor/lib/libOpenCv.camera.samsung.so
 vendor/lib64/libOpenCv.camera.samsung.so
-vendor/lib/libbeautyshot.arcsoft.so
-vendor/lib64/libbeautyshot.arcsoft.so
-vendor/lib/libface_landmark_lite.arcsoft.so
-vendor/lib64/libface_landmark_lite.arcsoft.so
-vendor/lib/libFaceService.so
-vendor/lib64/libFaceService.so
-vendor/lib/libvideobeauty.arcsoft.so
-vendor/lib64/libvideobeauty.arcsoft.so
-vendor/lib/libvideobeauty_interface.so
-vendor/lib64/libvideobeauty_interface.so
 vendor/lib/libhigh_dynamic_range_bokeh.so
 vendor/lib64/libhigh_dynamic_range_bokeh.so
-vendor/lib/liblivefocus_capture_engine.so
-vendor/lib64/liblivefocus_capture_engine.so
-vendor/lib/liblivefocus_capture_interface.so
-vendor/lib64/liblivefocus_capture_interface.so
-vendor/lib/liblivefocus_preview_engine.so
-vendor/lib64/liblivefocus_preview_engine.so
-vendor/lib/liblivefocus_preview_interface.so
-vendor/lib64/liblivefocus_preview_interface.so
 vendor/etc/beauty/settings.dat
-
-# Camera secondary deps (stock A127FXXSDDXJ5)
-vendor/lib/libmpbase.so
-vendor/lib64/libmpbase.so
