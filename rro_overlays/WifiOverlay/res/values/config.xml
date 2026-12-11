@@ -25,13 +25,13 @@
     <string name="wifi_tether_configure_ssid_default" translatable="false">Galaxy A12</string>
 
     <!-- Boolean indicating whether 802.11r Fast BSS Transition is enabled on this platform -->
-    <bool name="config_wifi_fast_bss_transition_enabled">true</bool>
+    <bool name="config_wifi_fast_bss_transition_enabled">false</bool>
 
     <!-- Boolean indicating whether the wifi chipset has background scan support -->
     <bool name="config_wifi_background_scan_support">true</bool>
 
     <!-- Wifi driver supports IEEE80211AC for softap -->
-    <bool name="config_wifi_softap_ieee80211ac_supported">true</bool>
+    <bool name="config_wifi_softap_ieee80211ac_supported">false</bool>
 
     <!-- True if the firmware supports connected MAC randomization -->
     <bool name="config_wifi_connected_mac_randomization_supported">true</bool>
@@ -40,7 +40,7 @@
     <bool name="config_wifi_p2p_mac_randomization_supported">false</bool>
 
     <!-- Enable ACS (auto channel selection) for Wifi hotspot (SAP) -->
-    <bool name="config_wifi_softap_acs_supported">false</bool>
+    <bool name="config_wifi_softap_acs_supported">true</bool>
 
     <!-- WLAN driver supports NL80211_CMD_REG_CHANGE events -->
     <bool name="config_wifiDriverSupportedNl80211RegChangedEvent">true</bool>
@@ -70,7 +70,7 @@
          Note: This config is replacing the config_wifi_dual_band_support
          since more bands may now be supported (such as 6GHz), the naming dual_band
          is no longer indicative, and a separate config now exists for each band -->
-    <bool name="config_wifi5ghzSupport">true</bool>
+    <bool name="config_wifi5ghzSupport">false</bool>
 
     <!-- Integer indicating maximum hardware supported client number of soft ap -->
     <integer name="config_wifiHardwareSoftapMaxClientCount">10</integer>
@@ -83,5 +83,5 @@
     <!-- List of allowed channels in 5GHz band for softap. If the device doesn't want to restrict
          channels this should be empty. Values is a comma separated channel string and/or channel
          range string like '36-48,149'. -->
-    <string name="config_wifiSoftap5gChannelList">149</string>
+    <string name="config_wifiSoftap5gChannelList"></string>
 </resources>

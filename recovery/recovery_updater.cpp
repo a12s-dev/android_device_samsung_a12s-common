@@ -17,6 +17,18 @@
 #include "edify/expr.h"
 #include "otautil/error_code.h"
 
+static bool IsBootloaderAtLeast(char rev, char min_rev) {
+  auto toRank = [](char c) -> int {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'A' && c <= 'Z') return 10 + (c - 'A');
+    if (c >= 'a' && c <= 'z') return 10 + (c - 'a');
+    return -1;
+  };
+  int r = toRank(rev);
+  int m = toRank(min_rev);
+  return r >= 0 && m >= 0 && r >= m;
+}
+
 Value* VerifyBootloader(const char* name, State* state,
                         const std::vector<std::unique_ptr<Expr>>& /*argv*/) {
   std::string bootloader = android::base::GetProperty("ro.boot.bootloader", "");
@@ -30,12 +42,17 @@ Value* VerifyBootloader(const char* name, State* state,
                       "%s() bootloader string too short: %s", name, bootloader.c_str());
   }
 
-  char ninth_char = bootloader[8]; // index 8 = 9th character
-  if (ninth_char == 'C') {
-    return StringValue("1");
+  char ninth_char = bootloader[8]; // index 8 = 9th character (Samsung binary/bit version)
+  bool ok = false;
+  if (bootloader.rfind("M127", 0) == 0 || bootloader.rfind("F127", 0) == 0) {
+    // Galaxy M12 / F12 OneUI 5.1 (Android 13) bootloaders start at binary 5+ (e.g. M127FXXS9DXJ3)
+    ok = IsBootloaderAtLeast(ninth_char, '5');
   } else {
-    return StringValue("0");
+    // Galaxy A12s (A127F/M) OneUI 5.1 (Android 13) bootloaders start at binary C+ (C, D, ...)
+    ok = IsBootloaderAtLeast(ninth_char, 'C');
   }
+
+  return StringValue(ok ? "1" : "0");
 }
 
 void Register_librecovery_updater_exynos850() {

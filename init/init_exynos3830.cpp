@@ -48,12 +48,17 @@ void set_ro_build_prop(const string &prop, const string &value, bool product = t
 }
 
 void vendor_load_properties() {
-	string model;
-
-    model = GetProperty("ro.boot.product.model", "");
-    if(model.empty()){
+    string model = GetProperty("ro.boot.product.model", "");
+    if (model.empty()) {
         model = GetProperty("ro.boot.em.model", "");
     }
 
-    set_ro_build_prop("model", model);
+    if (!model.empty()) {
+        set_ro_build_prop("model", model);
+        if (model.rfind("SM-M127", 0) == 0) {
+            set_ro_build_prop("marketname", "Galaxy M12");
+        } else if (model.rfind("SM-A127", 0) == 0) {
+            set_ro_build_prop("marketname", "Galaxy A12s");
+        }
+    }
 }
