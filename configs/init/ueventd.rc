@@ -266,3 +266,9 @@
 
 # Reactivation lock
 /dev/block/platform/12100000.dwmmc0/by-name/steady    0660    system    system
+
+# dmabuf
+/dev/dmabuf_trace                                         0660   system     system
+
+# PROCA dev config
+/dev/proca_config                                         0440   system     system
