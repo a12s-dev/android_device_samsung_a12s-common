@@ -22,14 +22,14 @@ include vendor/samsung/a12s-common/BoardConfigVendor.mk
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT := cortex-a55
 
 ## Architecture (Secondary)
 TARGET_2ND_ARCH := arm
 TARGET_2ND_ARCH_VARIANT := armv8-a
 TARGET_2ND_CPU_ABI := armeabi-v7a
 TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT := cortex-a55
 
 ## Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
@@ -56,10 +56,11 @@ BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 
-## Camera - main (SS0: S5KGM2), front (SS1: SR846/S5K4HA), ultra wide (SS3: GC5035), macro (SS4: GC02M1)
+## Camera - main (SS0: S5KGM2), front (SS1: SR846/S5K4HA), depth (SS2: GC02M1), ultra wide (SS3: GC5035), macro (SS4: GC02M1)
 $(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
 $(call soong_config_set,exynos_camera,target_soc_base,exynos3830)
 $(call soong_config_set,exynos_camera,back_camera_sensor,SENSOR_NAME_S5KGM2)
+$(call soong_config_set,exynos_camera,back_1_camera_sensor,SENSOR_NAME_GC02M1)
 $(call soong_config_set,exynos_camera,back_2_camera_sensor,SENSOR_NAME_GC5035)
 $(call soong_config_set,exynos_camera,back_3_camera_sensor,SENSOR_NAME_GC02M1)
 $(call soong_config_set,exynos_camera,front_camera_sensor,SENSOR_NAME_SR846)
@@ -72,7 +73,7 @@ $(call soong_config_set_bool,exynos_camera,uses_slsi_vendor_tags,true)
 
 ## Display
 BOARD_MINIMUM_DISPLAY_BRIGHTNESS := 1
-TARGET_SCREEN_DENSITY := 280
+TARGET_SCREEN_DENSITY := 300
 
 ## Dynamic Partitions
 BOARD_SUPER_PARTITION_SIZE := 5557452800
