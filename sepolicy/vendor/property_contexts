@@ -3,7 +3,7 @@ vendor.bluetooth_fw_ver        u:object_r:vendor_bluetooth_prop:s0
 
 # Camera
 persist.vendor.sys.camera.     u:object_r:vendor_camera_prop:s0
-persist.vmuru.tdnr             u:object_r:vendor_camera_prop:s0
+persist.vendor.vmuru.tdnr             u:object_r:vendor_camera_prop:s0
 
 # HWC
 vendor.hwc.                    u:object_r:vendor_hwc_prop:s0
