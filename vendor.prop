@@ -56,7 +56,10 @@ ro.launcher.blur.appLaunch=0
 ro.surface_flinger.has_HDR_display=false
 ro.surface_flinger.has_wide_color_display=false
 ro.surface_flinger.use_color_management=false
-debug.hwui.render_dirty_regions=false
+debug.hwui.render_dirty_regions=true
+debug.sf.disable_client_composition_cache=0
+debug.sf.predict_hwc_composition_strategy=1
+debug.sf.enable_layer_caching=1
 
 ## Stock Exynos display / HWC & adaptive refresh rate behavior
 ro.hw.use_hwc_services=1
