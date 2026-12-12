@@ -38,6 +38,11 @@
         <stream type="voice_communication">
             <apply effect="aec"/>
             <apply effect="ns"/>
+            <apply effect="agc"/>
+        </stream>
+        <stream type="voice_recognition">
+            <apply effect="ns"/>
+            <apply effect="agc"/>
         </stream>
     </preprocess>
 </audio_effects_conf>

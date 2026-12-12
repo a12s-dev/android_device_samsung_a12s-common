@@ -204,25 +204,25 @@
             "PowerHint": "INTERACTION",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "598000"
+            "Value": "754000"
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "CPUNormalClusterMinFreq",
             "Duration": 0,
-            "Value": "1456000"
+            "Value": "1742000"
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "CPUCluster1MinFreq",
             "Duration": 0,
-            "Value": "1456000"
+            "Value": "1742000"
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "MemFreq",
             "Duration": 0,
-            "Value": "1352000"
+            "Value": "1539000"
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
@@ -456,13 +456,13 @@
             "PowerHint": "INTERACTION",
             "Node": "IntFreq",
             "Duration": 0,
-            "Value": "534000"
+            "Value": "667000"
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "TopAppSchedtuneBoost",
             "Duration": 0,
-            "Value": "10"
+            "Value": "25"
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
