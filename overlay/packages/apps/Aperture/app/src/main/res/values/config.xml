@@ -2,4 +2,9 @@
 <resources>
     <!-- Enable auxiliary cameras selector. -->
     <bool name="config_enableAuxCameras">true</bool>
+
+    <!-- Hide rear depth-only sensor (ID 2, GC02M1) from user lens switcher -->
+    <string-array name="config_ignoredAuxCameraIds" translatable="false">
+        <item>2</item>
+    </string-array>
 </resources>

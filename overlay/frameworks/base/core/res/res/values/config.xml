@@ -66,18 +66,17 @@
         <item>"/system/bin/surfaceflinger"</item>
     </string-array>
     
-    <!-- Flag specifying whether VoLTE should be available for carrier: independent of
-         carrier provisioning. If false: hard disabled. If true: then depends on carrier
-         provisioning, availability etc -->
-    <!-- TBD: When we have IMS service available for this device, enable this. -->
-    <!-- <bool name="config_carrier_volte_available">true</bool> -->
-    
-    <!-- Flag specifying whether VoLTE is available on device -->
-    <!-- TBD: When we have IMS service available for this device, enable this. -->
-    <!-- <bool name="config_device_volte_available">true</bool> -->
-    
-    <!-- Flag specifying whether VT is available on device -->
+    <!-- VoLTE, ViLTE, and Wi-Fi Calling (WFC over IMS) -->
+    <bool name="config_carrier_volte_available">true</bool>
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_carrier_vt_available">true</bool>
     <bool name="config_device_vt_available">true</bool>
+    <bool name="config_carrier_wfc_ims_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+
+    <!-- Faster MT call audio setup & cleaner VoLTE/WFC handovers -->
+    <bool name="config_speed_up_audio_on_mt_calls">true</bool>
+    <bool name="config_switch_phone_on_voice_reg_state_change">false</bool>
     
     <!-- Set this to true to enable the platform's auto-power-save modes like doze and
          app standby.  These are not enabled by default because they require a standard
