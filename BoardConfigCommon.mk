@@ -57,7 +57,7 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 
 ## Camera - main (SS0: S5KGM2), front (SS1: SR846/S5K4HA), depth (SS2: GC02M1), ultra wide (SS3: GC5035), macro (SS4: GC02M1)
-$(call soong_config_set_bool,samsungCameraVars,usage_64bit,true)
+$(call soong_config_set,samsungCameraVars,usage_64bit,true)
 $(call soong_config_set,exynos_camera,target_soc_base,exynos3830)
 $(call soong_config_set,exynos_camera,back_camera_sensor,SENSOR_NAME_S5KGM2)
 $(call soong_config_set,exynos_camera,back_1_camera_sensor,SENSOR_NAME_GC02M1)
@@ -67,9 +67,9 @@ $(call soong_config_set,exynos_camera,front_camera_sensor,SENSOR_NAME_SR846)
 $(call soong_config_set,exynos_camera,back_camera_rotation,90)
 $(call soong_config_set,exynos_camera,front_camera_rotation,270)
 $(call soong_config_set,exynos_camera,secure_camera_rotation,0)
-$(call soong_config_set_bool,exynos_camera,use_camera_exynos3830_meta,true)
-$(call soong_config_set_bool,exynos_camera,uses_slsi_plugin,true)
-$(call soong_config_set_bool,exynos_camera,uses_slsi_vendor_tags,true)
+$(call soong_config_set,exynos_camera,use_camera_exynos3830_meta,true)
+$(call soong_config_set,exynos_camera,uses_slsi_plugin,true)
+$(call soong_config_set,exynos_camera,uses_slsi_vendor_tags,true)
 
 ## Display
 BOARD_MINIMUM_DISPLAY_BRIGHTNESS := 1
@@ -120,9 +120,9 @@ AB_OTA_UPDATER := false
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/batt_slate_mode)
 $(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
 $(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_deadline,false)
+$(call soong_config_set,lineage_health,charging_control_supports_bypass,false)
+$(call soong_config_set,lineage_health,charging_control_supports_toggle,true)
+$(call soong_config_set,lineage_health,charging_control_supports_deadline,false)
 $(call soong_config_set,lineage_health,fast_charge_node,/sys/class/sec/switch/afc_disable)
 $(call soong_config_set,lineage_health,fast_charge_value_none,1)
 $(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)
@@ -192,7 +192,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 $(call soong_config_set,samsungUsbGadgetVars,gadget_name,13600000.dwc3)
 
 ## Vibrator (COINDC ERM motor amplitude scaling via duration)
-$(call soong_config_set_bool,samsungVibratorVars,duration_amplitude,true)
+$(call soong_config_set,samsungVibratorVars,duration_amplitude,true)
 
 ## Verified Boot
 BOARD_AVB_ENABLE := true
