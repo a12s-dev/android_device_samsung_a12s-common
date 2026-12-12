@@ -19,6 +19,7 @@
     <!-- Threshold in micro watts above which a charger is rated as "fast"; 2.16A @ 5V  -->
     <integer name="config_chargingFastThreshold">10800000</integer>
 
-    <!-- Show Smooth Display (90Hz) toggle for M12 -->
-    <bool name="config_show_smooth_display">true</bool>
+    <!-- Hide Smooth Display (90Hz) toggle on A12s 60Hz panel (M12 overrides to true) -->
+    <bool name="config_show_smooth_display">false</bool>
+
 </resources>
