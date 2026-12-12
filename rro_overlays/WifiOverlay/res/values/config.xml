@@ -25,7 +25,7 @@
     <string name="wifi_tether_configure_ssid_default" translatable="false">Galaxy A12</string>
 
     <!-- Boolean indicating whether 802.11r Fast BSS Transition is enabled on this platform -->
-    <bool name="config_wifi_fast_bss_transition_enabled">false</bool>
+    <bool name="config_wifi_fast_bss_transition_enabled">true</bool>
 
     <!-- Boolean indicating whether the wifi chipset has background scan support -->
     <bool name="config_wifi_background_scan_support">true</bool>
@@ -78,7 +78,7 @@
     <!-- List of allowed channels in 2GHz band for softap. If the device doesn't want to restrict
          channels this should be empty. Values is a comma separated channel string and/or channel
          range string like '1-6,11'. -->
-    <string name="config_wifiSoftap2gChannelList">1-11</string>
+    <string name="config_wifiSoftap2gChannelList">1-13</string>
 
     <!-- List of allowed channels in 5GHz band for softap. If the device doesn't want to restrict
          channels this should be empty. Values is a comma separated channel string and/or channel
