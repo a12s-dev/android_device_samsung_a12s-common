@@ -287,37 +287,37 @@
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "CPUNormalClusterMinFreq",
-            "Duration": 1000,
+            "Duration": 2000,
             "Value": "2002000"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "CPUCluster1MinFreq",
-            "Duration": 1000,
+            "Duration": 2000,
             "Value": "2002000"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "GPUMinFreq",
-            "Duration": 1000,
+            "Duration": 2000,
             "Value": "754000"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "MemFreq",
-            "Duration": 1000,
+            "Duration": 2000,
             "Value": "1539000"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "KernelAppStartNotify",
-            "Duration": 1000,
+            "Duration": 2000,
             "Value": "1"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "PMQoSCpuDmaLatency",
-            "Duration": 1000,
+            "Duration": 2000,
             "Value": "0x0000002c"
         },
         {
@@ -347,25 +347,25 @@
         {
             "PowerHint": "CAMERA_SHOT",
             "Node": "CPUNormalClusterMinFreq",
-            "Duration": 500,
+            "Duration": 800,
             "Value": "2002000"
         },
         {
             "PowerHint": "CAMERA_SHOT",
             "Node": "CPUCluster1MinFreq",
-            "Duration": 500,
+            "Duration": 800,
             "Value": "2002000"
         },
         {
             "PowerHint": "CAMERA_SHOT",
             "Node": "MemFreq",
-            "Duration": 500,
+            "Duration": 800,
             "Value": "1539000"
         },
         {
             "PowerHint": "CAMERA_SHOT",
             "Node": "PMQoSCpuDmaLatency",
-            "Duration": 500,
+            "Duration": 800,
             "Value": "0x0000002c"
         },
         {
@@ -491,19 +491,19 @@
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "IntFreq",
-            "Duration": 1000,
+            "Duration": 2000,
             "Value": "667000"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "TopAppSchedtuneBoost",
-            "Duration": 1000,
+            "Duration": 2000,
             "Value": "25"
         },
         {
             "PowerHint": "CAMERA_SHOT",
             "Node": "IntFreq",
-            "Duration": 500,
+            "Duration": 800,
             "Value": "667000"
         },
         {
@@ -523,6 +523,18 @@
             "Node": "GPUMaxFreq",
             "Duration": 0,
             "Value": "598000"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "GPUMinFreq",
+            "Duration": 800,
+            "Value": "754000"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "TopAppSchedtuneBoost",
+            "Duration": 800,
+            "Value": "25"
         }
     ]
 }
