@@ -113,7 +113,7 @@ PRODUCT_PACKAGES += \
 # Device uses high-density artwork where available
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := 300dpi
-PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
+PRODUCT_AAPT_PREBUILT_DPI := xhdpi hdpi
 
 # Health
 PRODUCT_PACKAGES += \
@@ -140,6 +140,11 @@ $(call inherit-product, hardware/lineage/generic-ims/ims.mk)
 # Kernel
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 PRODUCT_ENABLE_UFFD_GC := true
+PRODUCT_ART_TARGET_INCLUDE_DEBUG_SYMBOLS := false
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+PRODUCT_SYSTEM_PROPERTIES += \
+    dalvik.vm.background-dex2oat-threads=4 \
+    dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
 
 # Keymaster
 PRODUCT_PACKAGES += \
