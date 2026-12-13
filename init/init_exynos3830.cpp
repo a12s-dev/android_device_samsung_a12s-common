@@ -1,8 +1,8 @@
 /*
- * Copyright (C) 2021-2025 The LineageOS Project
+ * Copyright (C) 2021-2026 The LineageOS Project
  *
  * SPDX-License-Identifier: Apache-2.0
-*/
+ */
 
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
@@ -16,7 +16,7 @@
 using android::base::GetProperty;
 using std::string;
 
-std::vector<string> ro_props_default_source_order = {
+static const std::vector<string> ro_props_default_source_order = {
     "",
     "odm.",
     "product.",
@@ -25,7 +25,7 @@ std::vector<string> ro_props_default_source_order = {
     "vendor.",
 };
 
-void property_override(string prop, string value) {
+static void property_override(const string &prop, const string &value) {
     auto pi = (prop_info*) __system_property_find(prop.c_str());
 
     if (pi != nullptr)
@@ -34,7 +34,7 @@ void property_override(string prop, string value) {
         __system_property_add(prop.c_str(), prop.size(), value.c_str(), value.size());
 }
 
-void set_ro_build_prop(const string &prop, const string &value, bool product = true) {
+static void set_ro_build_prop(const string &prop, const string &value, bool product = true) {
     string prop_name;
 
     for (const auto &source : ro_props_default_source_order) {
@@ -43,7 +43,7 @@ void set_ro_build_prop(const string &prop, const string &value, bool product = t
         else
             prop_name = "ro." + source + "build." + prop;
 
-        property_override(prop_name.c_str(), value.c_str());
+        property_override(prop_name, value);
     }
 }
 
@@ -52,13 +52,36 @@ void vendor_load_properties() {
     if (model.empty()) {
         model = GetProperty("ro.boot.em.model", "");
     }
+    string bootloader = GetProperty("ro.boot.bootloader", "");
+
+    bool is_f12 = (model.rfind("SM-F127", 0) == 0) || (bootloader.rfind("F127", 0) == 0);
+    bool is_m12 = is_f12 || (model.rfind("SM-M127", 0) == 0) || (bootloader.rfind("M127", 0) == 0);
 
     if (!model.empty()) {
         set_ro_build_prop("model", model);
-        if (model.rfind("SM-M127", 0) == 0) {
-            set_ro_build_prop("marketname", "Galaxy M12");
-        } else if (model.rfind("SM-A127", 0) == 0) {
-            set_ro_build_prop("marketname", "Galaxy A12s");
-        }
+    }
+
+    if (is_m12) {
+        const string marketname = is_f12 ? "Galaxy F12" : "Galaxy M12";
+        set_ro_build_prop("marketname", marketname);
+        property_override("ro.boot.product.hardware.sku", "m12");
+        property_override("bluetooth.device.default_name", marketname);
+
+        // Galaxy M12/F12 90Hz adaptive refresh rate & SF high-FPS pacing
+        property_override("ro.surface_flinger.set_display_power_timer_ms", "300");
+        property_override("ro.surface_flinger.set_idle_timer_ms", "600");
+        property_override("ro.surface_flinger.set_touch_timer_ms", "300");
+        property_override("ro.surface_flinger.use_content_detection_for_refresh_rate", "true");
+        property_override("debug.sf.high_fps_late_sf_duration", "7500000");
+        property_override("debug.sf.high_fps_late_app_duration", "11100000");
+        property_override("debug.sf.high_fps_early_sf_duration", "9500000");
+        property_override("debug.sf.high_fps_early_app_duration", "11100000");
+
+        // Stock M12 SLSI NFC chip
+        property_override("ro.vendor.nfc.feature.chipname", "SLSI");
+    } else {
+        set_ro_build_prop("marketname", "Galaxy A12s");
+        property_override("ro.boot.product.hardware.sku", "a12s");
+        property_override("bluetooth.device.default_name", "Galaxy A12s");
     }
 }

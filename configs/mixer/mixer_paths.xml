@@ -96,6 +96,7 @@
 	<ctl name="MIC3 MIC3 On" value="0" />
 	<ctl name="ADC Left Gain" value="0" />
 	<ctl name="ADC Right Gain" value="0" />
+	<ctl name="aw8896_speaker_switch" value="Off" />
 	<path name="route-vpcmoutdais-to-bdsrccoms">
 		<ctl name="ABOX BD_SRCCOM0_A" value="VPCMOUT_DAI0" />
 		<ctl name="ABOX BD_SRCCOM1_A" value="VPCMOUT_DAI1" />
@@ -404,6 +405,7 @@
 	</path>
 	<path name="dev-speaker">
 		<ctl name="Speaker Mute Switch(1:muted_0:un)" value="0" />
+		<ctl name="aw8896_speaker_switch" value="On" />
 	</path>
 	<path name="dev-headset">
 		<ctl name="DAC Center Mixer" value="LR/2" />
