@@ -87,6 +87,9 @@ void vendor_load_properties() {
     } else {
         set_ro_build_prop("marketname", "Galaxy A12s");
         property_override("ro.boot.product.vendor.sku", "a12s");
+        if (!hw_sku.empty() && !nfc_disabled && hw_sku.rfind("a12s_", 0) != 0) {
+            property_override("ro.boot.product.hardware.sku", "a12s_" + hw_sku);
+        }
         property_override("bluetooth.device.default_name", "Galaxy A12s");
         property_override("ro.vendor.nfc.feature.chipname",
                           nfc_disabled ? "disabled" : "NXP_SN100U");
