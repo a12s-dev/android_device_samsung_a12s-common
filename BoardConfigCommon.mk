@@ -139,8 +139,12 @@ DEVICE_MANIFEST_SKUS += a12s m12 f12
 DEVICE_MANIFEST_A12S_FILES := $(COMMON_PATH)/configs/vintf/manifest_a12s.xml
 DEVICE_MANIFEST_M12_FILES := $(COMMON_PATH)/configs/vintf/manifest_m12.xml
 DEVICE_MANIFEST_F12_FILES := $(COMMON_PATH)/configs/vintf/manifest_m12.xml
-ODM_MANIFEST_SKUS += disabled
+ODM_MANIFEST_SKUS += disabled a12s_hce a12s_hceese a12s_hcesim a12s_hcesimese
 ODM_MANIFEST_DISABLED_FILES := $(COMMON_PATH)/configs/vintf/odm_manifest_disabled.xml
+ODM_MANIFEST_A12S_HCE_FILES := $(COMMON_PATH)/configs/vintf/odm_manifest_a12s_nfc.xml
+ODM_MANIFEST_A12S_HCEESE_FILES := $(COMMON_PATH)/configs/vintf/odm_manifest_a12s_nfc.xml
+ODM_MANIFEST_A12S_HCESIM_FILES := $(COMMON_PATH)/configs/vintf/odm_manifest_a12s_nfc.xml
+ODM_MANIFEST_A12S_HCESIMESE_FILES := $(COMMON_PATH)/configs/vintf/odm_manifest_a12s_nfc.xml
 
 ## Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 37748736
