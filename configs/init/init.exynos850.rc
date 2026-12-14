@@ -106,15 +106,11 @@ on init
     chown system system /dev/cluster0_freq_max
     chown system system /dev/cluster1_freq_min
     chown system system /dev/cluster1_freq_max
-    chown system system /dev/cluster2_freq_min
-    chown system system /dev/cluster2_freq_max
     chown system system /dev/stune/top-app/schedtune.boost
     chmod 0664 /dev/cluster0_freq_min
     chmod 0664 /dev/cluster0_freq_max
     chmod 0664 /dev/cluster1_freq_min
     chmod 0664 /dev/cluster1_freq_max
-    chmod 0664 /dev/cluster2_freq_min
-    chmod 0664 /dev/cluster2_freq_max
     chmod 0664 /dev/stune/top-app/schedtune.boost
 
     chown system system /sys/kernel/ems/emstune/req_mode
@@ -150,40 +146,6 @@ on post-fs
     setrlimit 8 67108864 67108864
 
 on post-fs-data
-# setup cgroup freezer for freecess
-    mkdir /dev/freezer
-    mount cgroup none /dev/freezer freezer
-    mkdir /dev/freezer/frozen
-    mkdir /dev/freezer/thaw
-    write /dev/freezer/frozen/freezer.state FROZEN
-    write /dev/freezer/thaw/freezer.state THAWED
-
-# MARs for freecess
-    chown system system /dev/freezer
-    chown system system /dev/freezer/frozen
-    chown system system /dev/freezer/frozen/tasks
-    chown system system /dev/freezer/frozen/cgroup.procs
-    chown system system /dev/freezer/thaw
-    chown system system /dev/freezer/thaw/tasks
-    chown system system /dev/freezer/thaw/cgroup.procs
-
-# MARs for freecess
-    chmod 0644 /dev/freezer/frozen/tasks
-    chmod 0644 /dev/freezer/frozen/cgroup.procs
-    chmod 0644 /dev/freezer/thaw/tasks
-    chmod 0644 /dev/freezer/thaw/cgroup.procs
-
-# OLAF setup
-    mkdir /dev/freezer/olaf
-    write /dev/freezer/olaf/freezer.state THAWED
-    chown system system /dev/freezer/olaf
-    chown system system /dev/freezer/olaf/tasks
-    chown system system /dev/freezer/olaf/cgroup.procs
-    chown system system /dev/freezer/olaf/freezer.state
-    chmod 0644 /dev/freezer/olaf/tasks
-    chmod 0644 /dev/freezer/olaf/cgroup.procs
-    chmod 0644 /dev/freezer/olaf/freezer.state
-
 # TEEGRIS service
     mkdir /data/vendor/tee 0700 system system
 
@@ -435,7 +397,7 @@ on boot
 
     #Secure OS
     chown system radio /sys/devices/system/sec_os_ctrl/migrate_os
-    chmod 0664 sys/devices/system/sec_os_ctrl/migrate_os
+    chmod 0664 /sys/devices/system/sec_os_ctrl/migrate_os
 
     #Touchscreen
     chown system system /sys/class/sec/tsp/cmd
