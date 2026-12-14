@@ -21,7 +21,7 @@
                     orientation="0.0 -1.0 0.0"
         />
         <microphone device_id="builtin_mic2"
-                    id="0"
+                    id="1"
                     device="AUDIO_DEVICE_IN_BACK_MIC"
                     address="back"
                     location="AUDIO_MICROPHONE_LOCATION_MAINBODY"

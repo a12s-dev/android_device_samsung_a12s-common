@@ -134,7 +134,74 @@
             "Monitor": true,
             "PollingDelay": 10000,
             "PassiveDelay": 30000
+        },
+        {
+            "Name": "ap_therm",
+            "Type": "SKIN",
+            "HotThreshold": [
+                "NAN",
+                37.0,
+                40.0,
+                43.0,
+                46.0,
+                50.0,
+                60.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                1.5,
+                1.5,
+                1.5,
+                2.0,
+                2.0,
+                0.0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": true,
+            "PollingDelay": 10000,
+            "PassiveDelay": 30000
+        },
+        {
+            "Name": "pa_therm",
+            "Type": "POWER_AMPLIFIER",
+            "HotThreshold": [
+                "NAN",
+                "NAN",
+                "NAN",
+                45.0,
+                50.0,
+                55.0,
+                65.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                0.0,
+                0.0,
+                2.0,
+                2.0,
+                2.0,
+                0.0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.001,
+            "Monitor": true,
+            "PollingDelay": 10000,
+            "PassiveDelay": 30000
         }
     ],
-    "CoolingDevices": []
+    "CoolingDevices": [
+        {
+            "Name": "thermal-cpufreq-0",
+            "Type": "CPU"
+        },
+        {
+            "Name": "thermal-cpufreq-1",
+            "Type": "CPU"
+        },
+        {
+            "Name": "thermal-gpufreq-0",
+            "Type": "GPU"
+        }
+    ]
 }
