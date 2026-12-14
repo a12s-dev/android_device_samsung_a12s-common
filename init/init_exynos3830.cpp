@@ -53,18 +53,24 @@ void vendor_load_properties() {
         model = GetProperty("ro.boot.em.model", "");
     }
     string bootloader = GetProperty("ro.boot.bootloader", "");
+    string hw_sku = GetProperty("ro.boot.product.hardware.sku", "");
 
     bool is_f12 = (model.rfind("SM-F127", 0) == 0) || (bootloader.rfind("F127", 0) == 0);
     bool is_m12 = is_f12 || (model.rfind("SM-M127", 0) == 0) || (bootloader.rfind("M127", 0) == 0);
+    bool nfc_disabled = (hw_sku == "disabled");
 
     if (!model.empty()) {
         set_ro_build_prop("model", model);
     }
 
+    // Preserve ro.boot.product.hardware.sku from S-Boot for ODM NFC sku_* gating
+    // and route RROs + vendor VINTF manifests through ro.boot.product.vendor.sku.
     if (is_m12) {
         const string marketname = is_f12 ? "Galaxy F12" : "Galaxy M12";
+        const string vendor_sku = is_f12 ? "f12" : "m12";
+
         set_ro_build_prop("marketname", marketname);
-        property_override("ro.boot.product.hardware.sku", "m12");
+        property_override("ro.boot.product.vendor.sku", vendor_sku);
         property_override("bluetooth.device.default_name", marketname);
 
         // Galaxy M12/F12 90Hz adaptive refresh rate & SF high-FPS pacing
@@ -77,11 +83,12 @@ void vendor_load_properties() {
         property_override("debug.sf.high_fps_early_sf_duration", "9500000");
         property_override("debug.sf.high_fps_early_app_duration", "11100000");
 
-        // Stock M12 SLSI NFC chip
-        property_override("ro.vendor.nfc.feature.chipname", "SLSI");
+        property_override("ro.vendor.nfc.feature.chipname", nfc_disabled ? "disabled" : "SLSI");
     } else {
         set_ro_build_prop("marketname", "Galaxy A12s");
-        property_override("ro.boot.product.hardware.sku", "a12s");
+        property_override("ro.boot.product.vendor.sku", "a12s");
         property_override("bluetooth.device.default_name", "Galaxy A12s");
+        property_override("ro.vendor.nfc.feature.chipname",
+                          nfc_disabled ? "disabled" : "NXP_SN100U");
     }
 }

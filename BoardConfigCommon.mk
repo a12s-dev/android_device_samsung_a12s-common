@@ -105,7 +105,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
 ## Graphics
-TARGET_USES_VULKAN := true
+TARGET_USES_VULKAN := false
 
 ## Kernel
 BOARD_KERNEL_IMAGE_NAME := Image
@@ -135,6 +135,12 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     hardware/samsung/vintf/samsung_framework_compatibility_matrix.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/manifest.xml
 DEVICE_MATRIX_FILE := $(COMMON_PATH)/compatibility_matrix.xml
+DEVICE_MANIFEST_SKUS += a12s m12 f12
+DEVICE_MANIFEST_A12S_FILES := $(COMMON_PATH)/configs/vintf/manifest_a12s.xml
+DEVICE_MANIFEST_M12_FILES := $(COMMON_PATH)/configs/vintf/manifest_m12.xml
+DEVICE_MANIFEST_F12_FILES := $(COMMON_PATH)/configs/vintf/manifest_m12.xml
+ODM_MANIFEST_SKUS += disabled
+ODM_MANIFEST_DISABLED_FILES := $(COMMON_PATH)/configs/vintf/odm_manifest_disabled.xml
 
 ## Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 37748736

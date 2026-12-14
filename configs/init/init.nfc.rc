@@ -1,0 +1,14 @@
+# Override unconditional class hal from android.hardware.nfc-service.sec.rc so
+# only the SKU-matched NFC HAL starts at boot.
+service vendor.sec_nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.sec
+    override
+    disabled
+    class hal
+    user nfc
+    group nfc
+
+on boot && property:ro.vendor.nfc.feature.chipname=NXP_SN100U
+    start vendor.nfc_hal_service
+
+on boot && property:ro.vendor.nfc.feature.chipname=SLSI
+    start vendor.sec_nfc_hal_service
