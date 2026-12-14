@@ -391,8 +391,6 @@ on boot
     write /dev/cpuset/system-background/cpus 0-3
     write /dev/cpuset/restricted/cpus 0-3
 
-    write /sys/module/zram/parameters/zram_balance_ratio 40
-
     setprop vendor.powerhal.init 1
 
     # Cstate node

@@ -10,9 +10,6 @@ af.fast_track_multiplier=1
 ro.config.vc_call_vol_steps=8
 ro.config.media_vol_steps=25
 ro.ril.enable.amr.wideband=1
-persist.vendor.audio.fluence.voicecall=true
-persist.vendor.audio.fluence.voicerec=true
-persist.vendor.audio.fluence.speaker=true
 persist.vendor.ims.evs.bandwidth=swb
 
 ## Bluetooth
@@ -67,7 +64,6 @@ ro.hw.use_virtual_display=1
 ro.hw.use_disable_composition_type_gles=1
 ro.hw.use_secure_encoder_only=1
 ro.hw.use_contig_memory_for_scratch_buf=1
-debug.hwc.winupdate=1
 debug.slsi_platform=1
 ro.surface_flinger.running_without_sync_framework=false
 

@@ -1,13 +1,13 @@
-system                                                  /system                 ext4    ro,barrier=1            wait,logical,first_stage_mount
 system                                                  /system                 erofs   ro                      wait,logical,first_stage_mount
-system_ext                                              /system_ext             ext4    ro,barrier=1            wait,logical,first_stage_mount
+system                                                  /system                 ext4    ro,barrier=1            wait,logical,first_stage_mount
 system_ext                                              /system_ext             erofs   ro                      wait,logical,first_stage_mount
-vendor                                                  /vendor                 ext4    ro,barrier=1            wait,logical,first_stage_mount
+system_ext                                              /system_ext             ext4    ro,barrier=1            wait,logical,first_stage_mount
 vendor                                                  /vendor                 erofs   ro                      wait,logical,first_stage_mount
-product                                                 /product                ext4    ro,errors=panic         wait,logical,first_stage_mount
+vendor                                                  /vendor                 ext4    ro,barrier=1            wait,logical,first_stage_mount
 product                                                 /product                erofs   ro                      wait,logical,first_stage_mount
-odm                                                     /odm                    ext4    ro,errors=panic         wait,logical,first_stage_mount
+product                                                 /product                ext4    ro,errors=panic         wait,logical,first_stage_mount
 odm                                                     /odm                    erofs   ro                      wait,logical,first_stage_mount
+odm                                                     /odm                    ext4    ro,errors=panic         wait,logical,first_stage_mount
 
 /dev/block/by-name/metadata                             /metadata               ext4    noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic wait,first_stage_mount,formattable,check
 
@@ -23,4 +23,4 @@ odm                                                     /odm                    
 /devices/platform/13500000.dwmmc2/mmc_host/*            auto                    auto    defaults        voldmanaged=sdcard:auto,encryptable=userdata
 /devices/platform/13600000.usb*                         auto                    auto    defaults        voldmanaged=usb:auto
 
-/dev/block/zram0                                        none                    swap    defaults        zramsize=50%
+/dev/block/zram0                                        none                    swap    defaults        zramsize=75%

@@ -24,7 +24,7 @@
                 "1456000"
             ],
             "DefaultIndex": 0,
-            "ResetOnInit": true
+            "ResetOnInit": false
         },
         {
             "Name": "CPUCluster1MinFreq",
@@ -50,7 +50,7 @@
                 "1456000"
             ],
             "DefaultIndex": 0,
-            "ResetOnInit": true
+            "ResetOnInit": false
         },
         {
             "Name": "MemFreq",
@@ -94,8 +94,7 @@
                 "754000",
                 "598000",
                 "433000",
-                "377000",
-                "156000"
+                "377000"
             ],
             "ResetOnInit": true
         },
@@ -103,6 +102,8 @@
             "Name": "GPUMaxFreq",
             "Path": "/sys/kernel/gpu/gpu_max_clock",
             "Values": [
+                "1196000",
+                "1105000",
                 "1001000",
                 "865000",
                 "754000",
@@ -111,7 +112,7 @@
                 "377000"
             ],
             "DefaultIndex": 0,
-            "ResetOnInit": true
+            "ResetOnInit": false
         },
         {
             "Name": "CPUMaxFreq",
@@ -121,7 +122,7 @@
                 "0"
             ],
             "DefaultIndex": 0,
-            "ResetOnInit": true
+            "ResetOnInit": false
         },
         {
             "Name": "EmsTuneReqMode",
