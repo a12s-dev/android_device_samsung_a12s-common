@@ -17,7 +17,6 @@
             "Name": "CPUNormalClusterMaxFreq",
             "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
             "Values": [
-                "2210000",
                 "2002000",
                 "1742000",
                 "1586000",
@@ -43,7 +42,6 @@
             "Name": "CPUCluster1MaxFreq",
             "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq",
             "Values": [
-                "2210000",
                 "2002000",
                 "1742000",
                 "1586000",
@@ -102,8 +100,6 @@
             "Name": "GPUMaxFreq",
             "Path": "/sys/kernel/gpu/gpu_max_clock",
             "Values": [
-                "1196000",
-                "1105000",
                 "1001000",
                 "865000",
                 "754000",
@@ -118,7 +114,6 @@
             "Name": "CPUMaxFreq",
             "Path": "/sys/power/cpufreq_max_limit",
             "Values": [
-                "2210000",
                 "2002000",
                 "0"
             ],
