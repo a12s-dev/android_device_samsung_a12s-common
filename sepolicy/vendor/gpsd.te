@@ -20,3 +20,5 @@ get_prop(gpsd, bootanim_system_prop);
 binder_call(gpsd, servicemanager)
 allow gpsd hal_system_suspend_service:service_manager find;
 
+wakelock_use(gpsd);
+dontaudit gpsd system_data_file:dir search;

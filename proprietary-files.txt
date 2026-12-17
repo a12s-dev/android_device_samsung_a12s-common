@@ -202,8 +202,9 @@ vendor/etc/init/teegris_v4.rc
 vendor/lib/libteecl.so
 vendor/lib64/libteecl.so
 
-# VNDK - from prebuilts/vndk/v32 - android-15.0.0_r20
-vendor/lib64/libcrypto-tm.so;FIX_SONAME|8d9f1c579d9b947539919c95351a4a2c365860de|285b597b3f1adff0fe1f6c5d10d4fdd90b8e5e54
+# VNDK - from prebuilts/vndk/v33
+vendor/lib64/libcrypto-tm.so;FIX_SONAME|c0f179bcd300c2339144fa5336a01122e952fe8e
+vendor/lib64/libssl-tm.so;FIX_SONAME|54b6fd2568b8bbc6778c0fb8da1dc9bcaa947502
 
 # Sensors
 vendor/etc/sensors/hals.conf
