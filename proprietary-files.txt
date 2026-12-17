@@ -114,6 +114,7 @@ vendor/lib64/libskeymaster4device.so
 
 # OMX Firmware
 vendor/firmware/is_lib.bin
+vendor/firmware/dual_cal_wide_sub.bin
 vendor/firmware/is_rta.bin
 vendor/etc/seccomp_policy/mediacodec.policy
 
