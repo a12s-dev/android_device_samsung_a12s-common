@@ -116,6 +116,17 @@ vendor/lib64/libskeymaster4device.so
 vendor/firmware/is_lib.bin
 vendor/firmware/dual_cal_wide_sub.bin
 vendor/firmware/is_rta.bin
+vendor/firmware/m12/is_lib.bin
+vendor/firmware/m12/is_rta.bin
+vendor/firmware/m12/setfile_gc02m1.bin
+vendor/firmware/m12/setfile_gc02m1_macro.bin
+vendor/firmware/m12/setfile_gc5035.bin
+vendor/firmware/m12/setfile_gm2.bin
+vendor/firmware/m12/setfile_sr846.bin
+vendor/firmware/m12/tdnr_GC02M1.json
+vendor/firmware/m12/tdnr_GC5035.json
+vendor/firmware/m12/tdnr_S5KGM2.json
+vendor/firmware/m12/tdnr_SR846.json
 vendor/etc/seccomp_policy/mediacodec.policy
 
 # RIL

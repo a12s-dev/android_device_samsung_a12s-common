@@ -70,6 +70,8 @@ $(call soong_config_set,exynos_camera,secure_camera_rotation,0)
 $(call soong_config_set_bool,exynos_camera,use_camera_exynos3830_meta,true)
 $(call soong_config_set_bool,exynos_camera,uses_slsi_plugin,true)
 $(call soong_config_set_bool,exynos_camera,uses_slsi_vendor_tags,true)
+$(call soong_config_set_bool,exynos_camera,uses_clahe,true)
+$(call soong_config_set_bool,exynos_camera,uses_remosaic_sensor,true)
 
 ## Display
 BOARD_MINIMUM_DISPLAY_BRIGHTNESS := 1
