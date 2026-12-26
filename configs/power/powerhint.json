@@ -212,13 +212,13 @@
             "PowerHint": "INTERACTION",
             "Node": "CPUNormalClusterMinFreq",
             "Duration": 0,
-            "Value": "1157000"
+            "Value": "806000"
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "CPUCluster1MinFreq",
             "Duration": 0,
-            "Value": "1157000"
+            "Value": "806000"
         },
         {
             "PowerHint": "INTERACTION",
