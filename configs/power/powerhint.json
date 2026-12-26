@@ -206,7 +206,7 @@
             "PowerHint": "INTERACTION",
             "Node": "GPUMinFreq",
             "Duration": 0,
-            "Value": "433000"
+            "Value": "377000"
         },
         {
             "PowerHint": "INTERACTION",
@@ -224,7 +224,7 @@
             "PowerHint": "INTERACTION",
             "Node": "MemFreq",
             "Duration": 0,
-            "Value": "1014000"
+            "Value": "421000"
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
@@ -253,31 +253,31 @@
         {
             "PowerHint": "LAUNCH",
             "Node": "CPUNormalClusterMinFreq",
-            "Duration": 1800,
-            "Value": "2002000"
+            "Duration": 1000,
+            "Value": "1742000"
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "CPUCluster1MinFreq",
-            "Duration": 1800,
-            "Value": "2002000"
+            "Duration": 1000,
+            "Value": "1742000"
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "GPUMinFreq",
-            "Duration": 1800,
-            "Value": "754000"
+            "Duration": 1000,
+            "Value": "598000"
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "MemFreq",
-            "Duration": 1800,
-            "Value": "1539000"
+            "Duration": 1000,
+            "Value": "1352000"
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "KernelAppStartNotify",
-            "Duration": 1800,
+            "Duration": 1000,
             "Value": "1"
         },
         {
@@ -464,6 +464,24 @@
             "Value": "INTERACTION"
         },
         {
+            "PowerHint": "DEVICE_IDLE",
+            "Node": "CPUNormalClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1456000"
+        },
+        {
+            "PowerHint": "DEVICE_IDLE",
+            "Node": "CPUCluster1MaxFreq",
+            "Duration": 0,
+            "Value": "1456000"
+        },
+        {
+            "PowerHint": "DEVICE_IDLE",
+            "Node": "GPUMaxFreq",
+            "Duration": 0,
+            "Value": "598000"
+        },
+        {
             "PowerHint": "DOUBLE_TAP_TO_WAKE",
             "Node": "DoubleTapToWakeEnable",
             "Duration": 0,
@@ -473,7 +491,7 @@
             "PowerHint": "INTERACTION",
             "Node": "IntFreq",
             "Duration": 0,
-            "Value": "334000"
+            "Value": "200000"
         },
         {
             "PowerHint": "INTERACTION",
@@ -496,14 +514,14 @@
         {
             "PowerHint": "LAUNCH",
             "Node": "IntFreq",
-            "Duration": 3000,
-            "Value": "667000"
+            "Duration": 1200,
+            "Value": "534000"
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "TopAppSchedtuneBoost",
-            "Duration": 3000,
-            "Value": "25"
+            "Duration": 1200,
+            "Value": "10"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
