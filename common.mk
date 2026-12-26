@@ -145,7 +145,11 @@ PRODUCT_ART_TARGET_INCLUDE_DEBUG_SYMBOLS := false
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 PRODUCT_SYSTEM_PROPERTIES += \
     dalvik.vm.background-dex2oat-threads=4 \
-    dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
+    dalvik.vm.background-dex2oat-cpu-set=0,1,2,3 \
+    ro.sf.blurs_are_expensive=1 \
+    persist.sys.sf.disable_blurs=1 \
+    ro.launcher.blur.appLaunch=0 \
+    wifi.supplicant_scan_interval=180
 
 # Keymaster
 PRODUCT_PACKAGES += \
